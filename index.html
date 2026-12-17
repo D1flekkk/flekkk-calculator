@@ -680,7 +680,8 @@ function openItem(i){const it=items[i];if(!it)return;SEL=i;$('fee').value=IF(it)
 function blank(){['nm','cny','g','dl','dw','dh'].forEach(k=>$(k).value='')}
 const msg=t=>{$('msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('msg').textContent='',2500)};
 F.filter(k=>k!=='cur').forEach(k=>$(k).addEventListener('input',()=>{if(['cny','g','sell','sc','dl','dw','dh'].includes(k))syncSel();draw()}));
-$('cur').addEventListener('change',draw);
+$('cur').addEventListener('change',()=>{const o=$('sc').value,n=$('cur').value;if(o!==n){$('sell').value=Math.round(v('sell')*RT(o)/RT(n)*100)/100;$('sc').value=n}draw()});
+$('sc').addEventListener('change',()=>{if($('cur').value!==$('sc').value){$('cur').value=$('sc').value;draw()}});
 $('nm').addEventListener('input',()=>{syncSel();draw()});
 $('sold').addEventListener('input',()=>{$('sell').value=$('sold').value;syncSel();draw()});
 $('sold').addEventListener('blur',draw);
