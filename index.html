@@ -242,6 +242,15 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 </style>
 <style>
 /* ===== Новый интерфейс: меню и разделы ===== */
+.dims{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.dims i{font-style:normal;color:var(--mut);font-weight:700}
+.dims input{width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:600;text-align:center}
+.dims input:focus{border-color:var(--ink);outline:none}
+.dmn{font-size:13px;color:var(--mut)}.dmn:empty{display:none}.dmn b{color:var(--ink)}
+.snew{min-height:44px;font-size:15px}
+.sv1{margin-bottom:14px}
+@media(max-width:880px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tl .newp{grid-column:1/-1;background:var(--y);color:#101418;border-color:var(--y)}}
+
 body{padding:0}
 .shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px;padding:20px 12px;border-right:1px solid var(--line);background:var(--card)}
@@ -355,6 +364,7 @@ body{padding:0}
 <div class="shell">
 <aside class="side">
   <div class="sb1"><img src="data:image/webp;base64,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" alt=""><div><b>Flekkk Vinted</b><small>калькулятор ресейлера</small></div></div>
+  <button class="gbtn newp snew" type="button">+ Новая посылка</button>
   <nav class="snav" aria-label="Разделы"><button type="button" class="ni" data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7.5h7M8.5 12h1M12 12h0M15.5 12h0M8.5 16h1M12 16h0M15.5 16h0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Калькулятор</span></button><button type="button" class="ni" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z M4 8.5 12 13l8-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Посылка</span><em class="nc" data-nc></em></button><button type="button" class="ni" data-v="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Мои посылки</span></button><button type="button" class="ni" data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Настройки</span></button></nav>
   <div class="sfoot">
     <a class="sl" href="https://www.tiktok.com/@flekkk.vinted" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>TikTok</a>
@@ -398,9 +408,10 @@ body{padding:0}
           <h3>Доставка</h3>
           <div class="row2">
             <label class="fld"><span>Тариф, $/кг</span><input id="tar" type="number" step="0.5" min="0" value="15.5" inputmode="decimal"></label>
-            <label class="fld"><span>Объёмный вес</span><select id="vm"><option value="none">Не учитывать</option><option value="pct">Запас в %</option><option value="fact">Фактический вес</option></select></label>
+            <label class="fld"><span>Объёмный вес</span><select id="vm"><option value="none">Не учитывать</option><option value="pct">Запас в %</option><option value="fact">Фактический вес</option><option value="dim">По размерам</option></select></label>
           </div>
           <label class="fld full" id="wpr"><span>Запас веса, %</span><input id="wp" type="number" step="5" min="0" value="20" inputmode="decimal"></label>
+          <div class="fld full" id="dmr"><span>Размер упаковки вещи, см (Д × Ш × В)</span><div class="dims"><input id="dl" type="number" min="0" step="1" placeholder="Д" inputmode="decimal" aria-label="Длина, см"><i>×</i><input id="dw" type="number" min="0" step="1" placeholder="Ш" inputmode="decimal" aria-label="Ширина, см"><i>×</i><input id="dh" type="number" min="0" step="1" placeholder="В" inputmode="decimal" aria-label="Высота, см"></div><small class="dmn" id="dmn"></small></div>
           <label class="fld full" id="xkr"><span>Фактический вес посылки, кг</span><input id="xk" type="number" step="0.1" min="0" placeholder="напр. 5,2" inputmode="decimal"></label>
           <label class="fld full"><span>Actual Paid за посылку, $</span><input id="ap" type="number" step="0.01" min="0" placeholder="необязательно" inputmode="decimal"></label>
           <p class="note" id="vmn"></p>
@@ -460,6 +471,7 @@ body{padding:0}
         <button type="submit" class="pbtn">Сохранить</button>
       </form>
       <div class="tl">
+        <button class="gbtn newp" type="button">+ Новая посылка</button>
         <button class="gbtn" type="button" id="copy">Копировать</button>
         <button class="gbtn" type="button" id="colr">Выровнять</button>
         <button class="gbtn dng" type="button" id="clear">Очистить</button>
@@ -469,6 +481,7 @@ body{padding:0}
   </section>
 
   <section class="view saved" data-view="saved" hidden>
+    <button class="gbtn newp sv1" type="button">+ Новая посылка</button>
     <div class="pl" id="pl"></div>
     <details id="trw"><summary id="trs">Удалённые посылки</summary><div class="pl" id="trl"></div></details>
   </section>
@@ -488,6 +501,8 @@ body{padding:0}
       <div class="card">
         <h3>Расчёт</h3>
         <label class="fld full"><span>Комиссия за оплату в Китае, %</span><input id="pf" type="number" step="0.5" min="0" value="3" inputmode="decimal"></label>
+        <label class="fld full"><span>Делитель объёмного веса</span><input id="dv" type="number" min="1000" step="1000" value="5000" inputmode="numeric"></label>
+        <p class="note">Объёмный вес = Д × Ш × В ÷ делитель. Обычно 5000, у некоторых линий доставки 6000 — смотри условия своей.</p>
         <div class="fld full"><span>Строгость оценки</span><div class="seg" role="group" aria-label="Строгость оценки"><button type="button" data-m="basic">Basic</button><button type="button" data-m="hard">Hard</button></div></div>
         <input type="hidden" id="mode" value="hard">
       </div>
@@ -542,7 +557,7 @@ body{padding:0}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
 const $=id=>document.getElementById(id);
-const F=['cur','sc','mode','cny','pf','g','tar','vm','wp','xk','ap','plat','fee','sell','rc','ru','rE','rG'];
+const F=['cur','sc','mode','cny','pf','g','tar','vm','wp','xk','ap','plat','fee','sell','rc','ru','rE','rG','dl','dw','dh','dv'];
 const v=k=>parseFloat($(k).value)||0;
 const CUR={PLN:['зл',()=>1],EUR:['€',()=>v('rE')],USD:['$',()=>v('ru')],GBP:['£',()=>v('rG')]};
 const K=()=>CUR[$('cur').value][1]()||1,SYM=()=>CUR[$('cur').value][0],RT=c=>CUR[c][1]()||1;
@@ -578,9 +593,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const VM=()=>$('vm').value;
 const TG=()=>items.reduce((a,it)=>a+it.g*(it.q||1),0);
 const AP=()=>v('ap')>0&&TG()>0;
-const TAR=()=>AP()?v('ap')/(TG()/1000):v('tar');
+const DV=()=>v('dv')||5000;
+const DC=()=>[v('dl'),v('dw'),v('dh')];
+const VOL=d=>d&&d[0]>0&&d[1]>0&&d[2]>0?d[0]*d[1]*d[2]/DV():0;
+const CKG=(g,d)=>VM()==='dim'?Math.max(g/1000,VOL(d)):g/1000*FK();
+const TCK=()=>items.reduce((a,it)=>a+CKG(it.g,it.d)*(it.q||1),0);
+const TAR=()=>AP()?v('ap')/(TCK()||TG()/1000):v('tar');
 const FK=()=>{if(AP())return 1;if(VM()==='pct')return 1+v('wp')/100;if(VM()==='fact'){const t=TG();return t&&v('xk')>0?v('xk')*1000/t:1}return 1};
-function cost(cny,g){const it=cny*v('rc')*(1+v('pf')/100),kg=g/1000*FK(),usd=kg*TAR(),sh=usd*v('ru');return{it,kg,usd,sh,tot:it+sh}}
+function cost(cny,g,d){const it=cny*v('rc')*(1+v('pf')/100),kg=CKG(g,d),usd=kg*TAR(),sh=usd*v('ru');return{it,kg,usd,sh,tot:it+sh}}
 function res(tot,price,fee=v('fee')){const p=price*(1-fee/100)-tot;return{p,roi:tot?p/tot*100:0,mar:price?p/price*100:0}}
 function setLV(){const t=MODES[$('mode').value]||MODES.hard;LV=[{n:'Минус',min:-Infinity,c:'#ffb3a8'},{n:'Плохо',min:0,c:'#ffd9a8'},{n:'Норм',min:t[0],c:'#fff0a8'},{n:'Хорошо',min:t[1],c:'#c9efb5'},{n:'Отлично',min:t[2],c:'#8fe0a8'}]}
 const lvl=roi=>[...LV].reverse().find(l=>roi>=l.min);
@@ -590,12 +610,12 @@ parcels.forEach((p,k)=>{if(!p.id)p.id=Date.now()+k});
 function saveP(){try{localStorage.setItem('rpc_parcels',JSON.stringify(parcels));localStorage.setItem('rpc_trash',JSON.stringify(trash))}catch(e){}}
 const snap=()=>({i:JSON.parse(JSON.stringify(items)),ap:$('ap').value,xk:$('xk').value,vm:$('vm').value});
 const IF=it=>it.f!=null?+it.f:0;
-const prof=p=>p.i.reduce((a,it)=>{const cc=cost(it.c,it.g);return a+res(cc.tot,it.s,IF(it)).p*(it.q||1)},0),cnt=p=>p.i.reduce((a,it)=>a+(it.q||1),0);
+const prof=p=>p.i.reduce((a,it)=>{const cc=cost(it.c,it.g,it.d);return a+res(cc.tot,it.s,IF(it)).p*(it.q||1)},0),cnt=p=>p.i.reduce((a,it)=>a+(it.q||1),0);
 function draw(){
   setLV();
-  const c=cost(v('cny'),v('g')),r=res(c.tot,SELL()),L=lvl(r.roi);
+  const c=cost(v('cny'),v('g'),DC()),r=res(c.tot,SELL()),L=lvl(r.roi);
   $('c1').textContent=zl(c.it);$('c1s').textContent=`${v('cny')} ¥ × ${v('rc')} + ${v('pf')}% оплата`;
-  const tag=AP()?' (тариф по Actual Paid)':FK()!==1?` (${FK()>1?'+':''}${((FK()-1)*100).toFixed(0)}% ${VM()==='pct'?'запас':'по факту'})`:'';
+  const vo=VOL(DC()),tag=VM()==='dim'&&vo>v('g')/1000?` (по объёму, реальный ${kgf(v('g')/1000)})`:AP()?' (тариф по Actual Paid)':FK()!==1&&VM()!=='dim'?` (${FK()>1?'+':''}${((FK()-1)*100).toFixed(0)}% ${VM()==='pct'?'запас':'по факту'})`:'';
   $('c2').textContent=zl(c.sh);$('c2s').textContent=`${kgf(c.kg)} × $${TAR().toFixed(2)}${tag} = $${c.usd.toFixed(2)}`;
   $('c3').textContent=zl(c.tot);
   $('kn').textContent=$('nm').value.trim()?'Прибыль: '+$('nm').value.trim():'Прибыль с вещи';
@@ -611,14 +631,16 @@ function draw(){
   $('tg').innerHTML=LV.slice(1).map(l=>{const p=need(c.tot,l.min);return `<div class="t${L.n===l.n?' cur':''}"><h4>${l.n}</h4><b>от ${zl(Math.ceil(p/K())*K())}</b><span>${xs(l.min)} · ROI от ${l.min}% · +${zl(p*(1-v('fee')/100)-c.tot)}</span></div>`}).join('');
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===$('mode').value));
   $('modeN').textContent=($('mode').value==='hard'?'Hard — строгая оценка. ':'Basic — мягкая оценка. ')+`Меньше ${xs(t[0])} — плохо, ${xs(t[0])}–${xs(t[1]).slice(1)} — норм, ${xs(t[1])}–${xs(t[2]).slice(1)} — хорошо, от ${xs(t[2])} — отлично.`;
-  $('wpr').hidden=VM()!=='pct'||AP();$('xkr').hidden=VM()!=='fact'||AP();
+  $('wpr').hidden=VM()!=='pct'||AP();$('dmr').hidden=VM()!=='dim';
+  {const d=DC(),vo=VOL(d),g=v('g')/1000;$('dmn').innerHTML=VM()!=='dim'?'':vo?`Объёмный вес <b>${kgf(vo)}</b> · реальный ${kgf(g)} → в расчёт идёт <b>${kgf(Math.max(vo,g))}</b>`:'Впиши размеры — посчитаю объёмный вес этой вещи.'}$('xkr').hidden=VM()!=='fact'||AP();
   $('vmn').textContent=AP()?`Actual Paid: $${v('ap')} на ${kgf(TG()/1000)} вещей → реальный тариф $${TAR().toFixed(2)}/кг. Объёмный вес уже внутри этой суммы.`:VM()==='pct'?'Доставка каждой вещи считается дороже на этот процент.':VM()==='fact'?'Впиши вес, который насчитал курьер. Разница в % добавится к доставке каждой вещи.':'Если знаешь, сколько реально заплатил за доставку, впиши Actual Paid: тариф посчитается точно.';
   let T={c:0,s:0,p:0,g:0,n:0,fee:0};
   $('tb').innerHTML=items.length?'':`<tr><td colspan="11" data-l="" style="text-align:center;color:var(--mut);padding:22px">Список пуст — заполни вещь слева и нажми «Добавить в список» или Enter.</td></tr>`;
-  if(items.length)$('tb').innerHTML=items.map((it,i)=>{const q=it.q||1,cc=cost(it.c,it.g),rr=res(cc.tot,it.s,IF(it)),l=lvl(rr.roi);T.c+=cc.tot*q;T.s+=it.s*q;T.fee+=it.s*q*IF(it)/100;T.p+=rr.p*q;T.g+=it.g*q;T.n+=q;
+  if(items.length)$('tb').innerHTML=items.map((it,i)=>{const q=it.q||1,cc=cost(it.c,it.g,it.d),rr=res(cc.tot,it.s,IF(it)),l=lvl(rr.roi);T.c+=cc.tot*q;T.s+=it.s*q;T.fee+=it.s*q*IF(it)/100;T.p+=rr.p*q;T.g+=it.g*q;T.n+=q;
     return `<tr${SEL===i?' class="sel"':''}><td class="cn"><button type="button" class="nb" data-sel="${i}" aria-label="Открыть вещь ${i+1} в панели">${i+1}</button></td><td class="cnm"><input class="nmi" type="text" autocomplete="off" value="${esc(it.n)}" data-f="n" data-i="${i}" aria-label="Название"><button type="button" class="opn" data-sel="${i}" aria-label="Открыть в панели">↗</button></td><td class="cq"><input class="q" type="number" min="1" step="1" value="${q}" data-f="q" data-i="${i}" aria-label="Количество"></td><td class="cc"><input class="q w" type="number" min="0" step="1" value="${it.c}" data-f="c" data-i="${i}" aria-label="Цена, ¥"></td><td class="cg"><input class="q w" type="number" min="0" step="50" value="${it.g}" data-f="g" data-i="${i}" aria-label="Вес, г"></td><td class="cp"><select class="ps" data-f="f" data-i="${i}" aria-label="Площадка">${PLAT.map(o=>`<option value="${o[1]}"${+o[1]===IF(it)?' selected':''}>${o[0]}</option>`).join('')}${PLAT.some(o=>+o[1]===IF(it))?'':`<option value="${IF(it)}" selected>Своя ${IF(it)}%</option>`}</select></td><td class="ct">${zl(cc.tot*q)}</td><td class="cs"><input class="q w" type="number" min="0" step="5" value="${Math.round(it.s/K()*100)/100}" data-f="s" data-i="${i}" aria-label="Продажа за штуку"></td><td class="cpr ${rr.p>=0?'pos':'neg'}">${sg(rr.p*q)}</td><td class="cl"><span class="lv" style="background:${l.c}">${l.n} · ${xs(rr.roi)}</span></td><td class="cx"><button class="x" data-i="${i}" aria-label="Удалить">✕</button></td></tr>`}).join('');
   const S=[['Вещей',T.n+' шт'],['Вложено',zl(T.c)],['Выручка',zl(T.s)],['Прибыль',sg(T.p)],['Иксы',T.c?'×'+((T.s-T.fee)/T.c).toFixed(1).replace('.',','):'—'],['Средняя прибыль с вещи',T.n?sg(T.p/T.n):'—'],['Общий вес',kgf(T.g/1000)]];
   if(AP())S.push(['Actual Paid',`$${v('ap')} ≈ ${zl(v('ap')*v('ru'))}`],['Реальный тариф',`$${TAR().toFixed(2)} за кг`]);
+  if(VM()==='dim'&&T.g){const ck=TCK(),d=ck-T.g/1000;S.push(['Вес к оплате (с объёмом)',kgf(ck)],['Перевес по объёму',`${d>0?'+':''}${kgf(d)}${T.g?` (${d>0?'+':''}${(d/(T.g/1000)*100).toFixed(0)}%)`:''}`]);if(!AP()&&d>0)S.push(['Доплата за объём',zl(d*v('tar')*v('ru'))])}
   else if(VM()==='fact'&&v('xk')>0&&T.g){const d=v('xk')-T.g/1000,pc=d/(T.g/1000)*100;S.push(['Фактический вес',kgf(v('xk'))],['Разница',`${d>=0?'+':''}${kgf(d)} (${pc>=0?'+':''}${pc.toFixed(0)}%)`],[d>=0?'Доплата за доставку':'Экономия на доставке',zl(Math.abs(d)*v('tar')*v('ru'))])}
   $('sum').innerHTML=items.length?S.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join(''):'';
   window._T=T;
@@ -631,12 +653,12 @@ function draw(){
   $('trl').innerHTML=trash.map((p,i)=>`<div class="pc"><b>${esc(p.name)}</b><span class="grow">${esc(p.d)} · ${cnt(p)} шт · прибыль ≈ ${sg(prof(p))}</span><button type="button" class="sec" data-tr="${i}">Восстановить</button><button type="button" class="x" data-tx="${i}" aria-label="Удалить навсегда">✕</button></div>`).join('');
   save();
 }
-function syncSel(){if(SEL==null||!items[SEL])return;const it=items[SEL];it.n=$('nm').value.trim()||it.n;it.c=v('cny');it.g=v('g');it.s=SELL();it.f=v('fee')}
-function openItem(i){const it=items[i];if(!it)return;SEL=i;$('fee').value=IF(it);$('plat').value=PLAT.some(o=>+o[1]===IF(it))?String(PLAT.find(o=>+o[1]===IF(it))[1]):'c';$('nm').value=it.n;$('cny').value=it.c;$('g').value=it.g;$('sell').value=Math.round(it.s/RT($('sc').value)*100)/100;draw();
+function syncSel(){if(SEL==null||!items[SEL])return;const it=items[SEL];it.n=$('nm').value.trim()||it.n;it.c=v('cny');it.g=v('g');it.s=SELL();it.f=v('fee');const d=DC();if(VOL(d))it.d=d;else delete it.d}
+function openItem(i){const it=items[i];if(!it)return;SEL=i;$('fee').value=IF(it);$('plat').value=PLAT.some(o=>+o[1]===IF(it))?String(PLAT.find(o=>+o[1]===IF(it))[1]):'c';$('nm').value=it.n;$('cny').value=it.c;$('g').value=it.g;['dl','dw','dh'].forEach((k,j)=>$(k).value=it.d&&it.d[j]?it.d[j]:'');$('sell').value=Math.round(it.s/RT($('sc').value)*100)/100;draw();
   go('calc')}
-function blank(){$('nm').value='';$('cny').value='';$('g').value=''}
+function blank(){['nm','cny','g','dl','dw','dh'].forEach(k=>$(k).value='')}
 const msg=t=>{$('msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('msg').textContent='',2500)};
-F.filter(k=>k!=='cur').forEach(k=>$(k).addEventListener('input',()=>{if(['cny','g','sell','sc'].includes(k))syncSel();draw()}));
+F.filter(k=>k!=='cur').forEach(k=>$(k).addEventListener('input',()=>{if(['cny','g','sell','sc','dl','dw','dh'].includes(k))syncSel();draw()}));
 $('cur').addEventListener('change',draw);
 $('nm').addEventListener('input',()=>{syncSel();draw()});
 $('sold').addEventListener('input',()=>{$('sell').value=$('sold').value;syncSel();draw()});
@@ -646,10 +668,10 @@ $('fee').addEventListener('input',()=>{$('plat').value='c';syncSel();draw()});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('mode').value=b.dataset.m;draw()});
 $('addl').addEventListener('click',()=>{
   if(SEL!=null){SEL=null;blank();draw();$('addl').blur();return}
-  const n=$('nm').value.trim()||'Вещь '+(items.length+1);items.push({n,c:v('cny'),g:v('g'),s:SELL(),q:1,f:v('fee')});blank();draw();$('addl').blur();
+  const n=$('nm').value.trim()||'Вещь '+(items.length+1);items.push(Object.assign({n,c:v('cny'),g:v('g'),s:SELL(),q:1,f:v('fee')},VOL(DC())?{d:DC()}:{}));blank();draw();$('addl').blur();
   $('msg2').textContent=`«${n}» добавлено в посылку`;clearTimeout(window._m2);window._m2=setTimeout(()=>$('msg2').textContent='',2500)});
 $('colr').addEventListener('click',()=>{fitName();cols();saveCW();msg('Колонки выровнены')});
-['nm','cny','g','sell'].forEach(k=>$(k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addl').click()}}));
+['nm','cny','g','sell','dl','dw','dh'].forEach(k=>$(k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addl').click()}}));
 $('mbadd').addEventListener('click',()=>$('addl').click());
 $('clear').addEventListener('click',()=>{CURP=null;items=[];SEL=null;draw();msg('Список очищен')});
 $('tb').addEventListener('change',e=>{const t=e.target,f=t.dataset.f,i=t.dataset.i;if(!f||i==null)return;const it=items[+i],val=parseFloat(t.value)||0;
@@ -670,7 +692,7 @@ $('trl').addEventListener('click',e=>{const rb=e.target.closest('button[data-tr]
   if(rb){const [p]=trash.splice(+rb.dataset.tr,1);parcels.unshift(p);saveP();draw();msg(`«${p.name}» восстановлена`)}
   if(xb){trash.splice(+xb.dataset.tx,1);saveP();draw()}});
 $('copy').addEventListener('click',async()=>{const T=window._T||{c:0,s:0,p:0,n:0};
-  const txt=((parcels.find(p=>p.id===CURP)||{}).name?parcels.find(p=>p.id===CURP).name+'\n':'')+items.map((it,k)=>{const q=it.q||1,cc=cost(it.c,it.g),rr=res(cc.tot,it.s,IF(it));return `${k+1}. ${it.n} ×${q}: ${it.c}¥, ${it.g}г → себест. ${zl(cc.tot*q)}, продажа ${zl(it.s*q)}, прибыль ${sg(rr.p*q)} (${lvl(rr.roi).n})`}).join('\n')+`\nИТОГО: ${T.n} шт, вложено ${zl(T.c)}, выручка ${zl(T.s)}, прибыль ${sg(T.p)}`;
+  const txt=((parcels.find(p=>p.id===CURP)||{}).name?parcels.find(p=>p.id===CURP).name+'\n':'')+items.map((it,k)=>{const q=it.q||1,cc=cost(it.c,it.g,it.d),rr=res(cc.tot,it.s,IF(it));return `${k+1}. ${it.n} ×${q}: ${it.c}¥, ${it.g}г → себест. ${zl(cc.tot*q)}, продажа ${zl(it.s*q)}, прибыль ${sg(rr.p*q)} (${lvl(rr.roi).n})`}).join('\n')+`\nИТОГО: ${T.n} шт, вложено ${zl(T.c)}, выручка ${zl(T.s)}, прибыль ${sg(T.p)}`;
   try{await navigator.clipboard.writeText(txt);msg('Скопировано')}catch(e){msg('Не удалось скопировать')}});
 if(!CWS)fitName();else fitAll();cols();draw();
 (function(){const K=['rpc6','rpc_parcels','rpc_trash'],d=$('xd'),m=t=>$('xm').textContent=t;
@@ -687,6 +709,11 @@ $('xim').onclick=async()=>{let o;try{const r=$('xi').value.trim().replace(/^FLEK
   try{if(o.rpc6)localStorage.setItem('rpc6',o.rpc6);localStorage.setItem('rpc_parcels',mg('rpc_parcels'));localStorage.setItem('rpc_trash',mg('rpc_trash'))}catch(e){return m('Не удалось сохранить в браузере')}
   m('Перенесено: посылок +'+np+'. Обновляю…');if(window.cloudPushNow)await window.cloudPushNow();setTimeout(()=>location.reload(),600)};
 })();
+// --- новая посылка ---
+function newP(){if(items.length&&!parcels.some(p=>p.id===CURP)){$('savef').requestSubmit()}
+  const was=(parcels.find(p=>p.id===CURP)||{}).name;CURP=null;items=[];SEL=null;blank();$('ap').value='';$('xk').value='';draw();go('calc');
+  const t=was?`«${was}» сохранена. Новая посылка — добавляй вещи`:'Новая посылка — добавляй вещи';$('msg2').textContent=t;clearTimeout(newP.t);newP.t=setTimeout(()=>$('msg2').textContent='',3500);setTimeout(()=>$('nm').focus(),50)}
+document.addEventListener('click',e=>{if(e.target.closest('.newp'))newP()});
 // --- навигация по разделам ---
 const VT={calc:'Калькулятор',list:'Посылка',saved:'Мои посылки',set:'Настройки'};
 function go(v){if(!VT[v])v='calc';
