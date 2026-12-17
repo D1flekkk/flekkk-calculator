@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Flekkk Vinted — калькулятор прибыли</title>
+<meta name="description" content="Калькулятор прибыли для ресейлера вещей из Китая: цена в юанях, вес, тариф доставки или фактически оплаченная доставка, цена продажи. Показывает себестоимость, прибыль, иксы, ROI, маржу и оценку сделки, ведёт список вещей посылки с редактированием и сохраняет посылки. Светлый деловой стиль с жёлтым акцентом.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5d6670,#98a2ad);--line:light-dark(#e3e6ea,#28303a);--card:light-dark(#f6f7f9,#161c22);--y:#ffd84a;--good:light-dark(#18794e,#4cc38a);--bad:light-dark(#c4372b,#ff7a6b);--btn:light-dark(#101418,#ffd84a);--btnink:light-dark(#fff,#101418);--selrow:light-dark(#fff8d6,#2a2612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.1;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer;background:var(--btn);color:var(--btnink)}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #2f6fdf;outline-offset:1px}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+[hidden]{display:none!important}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+header.w{position:relative}
+.acb{position:absolute;top:18px;right:20px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:700 14px/1 Manrope,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer}
+.acb i{width:8px;height:8px;border-radius:50%;background:#9aa3ad}
+.acb.on.ok i{background:#22a45d}.acb.on.wait i{background:#f0b400}.acb.on.err i{background:#e5484d}
+.acb:hover{border-color:#101418}
+#amenu{position:absolute;top:62px;right:20px;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #0002;padding:12px;min-width:220px}
+#amenu small{display:block;color:var(--mut);margin-bottom:10px;word-break:break-all}
+#amenu button{width:100%}
+#auth{position:fixed;inset:0;z-index:100;background:#10141880;display:grid;place-items:center;padding:16px}
+#auth .box{background:var(--card);border-radius:20px;padding:24px;width:min(400px,100%);position:relative;box-shadow:0 20px 60px #0004}
+#auth h3{font-size:22px;font-weight:800;margin:0 0 6px}
+#auth p{color:var(--mut);margin:0 0 16px;font-size:14px}
+#auth input{width:100%;font:600 16px Manrope,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:inherit;box-sizing:border-box}
+#auth input:focus{outline:none;border-color:#101418}
+#acode{letter-spacing:.3em;text-align:center;font-size:22px!important}
+.ab{width:100%;margin-top:10px;font:800 15px Manrope,sans-serif;padding:13px;border-radius:12px;border:0;cursor:pointer;background:var(--y);color:#101418}
+.ab.g{background:transparent;border:1.5px solid var(--line);color:inherit}
+.ab:disabled{opacity:.6}
+#ainf{color:#22a45d;font-size:13px}.arow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#aer{color:#e5484d;font-size:13px;min-height:18px;margin-top:8px}
+#ax{position:absolute;top:12px;right:14px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mut)}
+.alink{background:none;border:0;color:var(--mut);font:600 13px Manrope,sans-serif;cursor:pointer;margin-top:10px;text-decoration:underline}
+@media(max-width:600px){.acb{top:14px;right:16px;padding:8px 12px;font-size:13px}#amenu{right:16px;top:54px}}
+</style></head>
+<body>
+<style>
+header.w{padding:40px 20px 34px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.hl{max-width:640px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.steps li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--y);color:#101418;font-size:13px}
+.brand{display:inline-block;background:var(--y);color:#101418;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+footer{padding:10px 20px 34px;color:var(--mut);font-size:13px}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.02em}
+header p{color:var(--mut);margin:8px 0 0;max-width:660px}
+.app{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:22px;padding-bottom:40px}
+@media(max-width:880px){.app{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;align-self:start}
+@media(min-width:881px){.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}}
+.panel h3{font-size:14px;color:var(--mut);font-weight:700;margin:6px 0 8px}
+.f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
+.f span,.f label{font-size:15px}
+.f input,.f select{width:128px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:right}
+.f select{text-align:left;width:160px}
+.f input.t{width:170px;text-align:left}
+.pair{display:flex;gap:6px}.pair input{width:96px}.pair select{width:64px;padding:8px 4px}
+.full{width:100%;margin-top:10px}
+.editing{background:var(--y);color:#101418;border-radius:10px;padding:8px 10px;font-size:14px;margin:10px 0 0}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mut);min-height:32px}
+.hint p{font-size:14px;margin:8px 0 0}.hint b{display:block}
+@media(min-width:601px){.mbar{display:none}}
+@media(max-width:600px){
+  body{padding-bottom:84px}
+  header.w{padding:22px 16px 14px}
+  header h1{font-size:30px}header p{font-size:15px}.steps{display:none}
+  .w{padding:0 14px}.app{gap:14px}
+  .panel{padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;border-radius:16px}
+  .panel>h3,.panel>details,.panel>.full,.panel>.note,.panel>.editing{grid-column:1/-1}
+  .panel>h3{margin:10px 0 2px}
+  .panel .f{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:4px 0}
+  .panel .f span,.panel .f>label{font-size:13px;color:var(--mut);font-weight:600}
+  .panel .f input,.panel .f select,.panel .f input.t{width:100%;text-align:left}
+  .pair input{width:100%}.pair{width:100%}
+  details .f{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between}
+  details .f input{width:110px!important}
+  .chain{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
+  .st{padding:10px}.st b{font-size:17px}.st span{font-size:11px;line-height:1.3}
+  .key{padding:16px;gap:12px 20px;border-radius:16px}.key .big{font-size:40px}
+  .key .m b{font-size:18px}.key .m{display:flex;gap:6px 16px;flex-wrap:wrap}.key .m br{display:none}.sold{margin-left:0;width:100%}.sold input{width:100%}
+  .scale h2,.batch h2,.saved h2{font-size:20px}
+  .t{padding:10px}.t b{font-size:18px}
+  #lt thead{display:none}
+  #lt,#lt tbody{display:block;width:100%!important}
+  #lt tr{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"n m x" "f f f" "r r r";gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+  #lt td{display:block;border:0;padding:0!important;text-align:left!important}
+  #lt td::before{display:none!important}
+  #lt td.cn{grid-area:n}#lt td.cnm{grid-area:m;display:flex;align-items:center}#lt td.cx{grid-area:x}
+  #lt td.cq,#lt td.cc,#lt td.cg,#lt td.cs,#lt td.cp,#lt td.ct,#lt td.cpr,#lt td.cl{grid-area:auto}
+  #lt tr{grid-template-areas:"n m m m m m m x" "q q c c g g s s" "p p p p t t t t" "pr pr pr pr l l l l";grid-template-columns:34px repeat(6,minmax(0,1fr)) 28px;gap:8px 6px}
+  #lt td.cn{grid-area:n}#lt td.cnm{grid-area:m}#lt td.cx{grid-area:x;justify-self:end}
+  #lt td.cq{grid-area:q}#lt td.cc{grid-area:c}#lt td.cg{grid-area:g}#lt td.cs{grid-area:s}
+  #lt td.cp{grid-area:p}#lt td.ct{grid-area:t;align-self:center;text-align:right!important}
+  #lt td.cpr{grid-area:pr;font-weight:800;font-size:17px;align-self:center}#lt td.cl{grid-area:l;justify-self:end;align-self:center}
+  #lt td.cq::after,#lt td.cc::after,#lt td.cg::after,#lt td.cs::after{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+  #lt td.cq::after{content:"шт"}#lt td.cc::after{content:"¥"}#lt td.cg::after{content:"вес, г"}#lt td.cs::after{content:"продажа"}
+  #lt td.ct::before{content:"себест. "!important;display:inline!important;float:none!important;width:auto!important;margin:0!important;color:var(--mut);font-size:12px}
+  #lt input.q,#lt .ps{width:100%!important}#lt .nmi{width:100%!important;font-size:16px}
+  #lt tr.sel{background:var(--selrow)}#lt tr.sel td{background:transparent}
+  .sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum b{font-size:17px}
+  .tools{flex-direction:column;align-items:stretch}.tl{display:grid;grid-template-columns:repeat(3,1fr)}.sv{display:grid;grid-template-columns:1fr auto}.sv input{width:100%}
+  .pc{padding:10px 12px}.pc .grow{flex-basis:100%;order:3}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--y);color:#101418;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+  .mbar small{display:block;font-size:12px;font-weight:700;opacity:.7}.mbar b{font-size:22px;font-weight:800}.mbar span{font-size:13px;font-weight:700;margin-left:8px}
+  .mbar button{background:#101418;color:#fff;min-height:46px}
+  footer{padding-bottom:20px}
+}
+</style>
+<header class="w">
+<button id="acb" class="acb" type="button"><i></i>Войти</button>
+<div id="amenu" hidden><small id="amail"></small><button id="aout" class="ab g" type="button">Выйти</button></div>
+<div id="auth" hidden><div class="box">
+<button id="ax" type="button" aria-label="Закрыть">×</button>
+<div id="as1"><h3 id="ah">Вход</h3><p id="ap">Посылки и вещи сохранятся в облаке и будут на телефоне и компьютере.</p>
+<input id="aem" type="email" placeholder="Почта" autocomplete="email" inputmode="email">
+<input id="apw" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password" style="margin-top:10px">
+<button id="aok" class="ab" type="button">Войти</button>
+<button id="ago" class="ab g" type="button" hidden>Войти через Google</button>
+<div class="arow"><button id="asw" class="alink" type="button">Нет аккаунта? Регистрация</button><button id="afg" class="alink" type="button">Забыл пароль</button></div></div>
+<div id="as2" hidden><h3>Новый пароль</h3><p>Придумай новый пароль для входа.</p>
+<input id="anp" type="password" placeholder="Новый пароль" autocomplete="new-password">
+<button id="anok" class="ab" type="button">Сохранить пароль</button></div>
+<div id="aer"></div><div id="ainf"></div></div></div>
+
+  <div class="hl">
+    <div class="brand">Flekkk Vinted</div>
+    <h1>Калькулятор прибыли ресейлера</h1>
+    <p>Считай вещи из Китая до покупки: себестоимость с доставкой, чистая прибыль и оценка сделки. Собирай посылки и смотри итог.</p>
+  </div>
+  <ol class="steps"><li><b>1</b>Цена в ¥ и вес</li><li><b>2</b>Доставка и площадка</li><li><b>3</b>Прибыль и оценка</li></ol>
+</header>
+
+<main class="w app">
+  <section class="panel" aria-label="Данные о вещи">
+    <h3>Валюта</h3>
+    <label class="f"><span>Считать в</span><select id="cur"><option value="PLN">Злотые (зл)</option><option value="EUR">Евро (€)</option><option value="USD">Доллары ($)</option><option value="GBP">Фунты (£)</option></select></label>
+    <h3>Вещь</h3>
+    <label class="f"><span>Название</span><input id="nm" class="t" type="text" autocomplete="off" placeholder="напр. Ветровка Arc"></label>
+    <label class="f"><span>Цена в Китае, ¥</span><input id="cny" type="number" step="1" min="0" value="180"></label>
+    <label class="f"><span>Комиссия за оплату, %</span><input id="pf" type="number" step="0.5" min="0" value="3"></label>
+    <label class="f"><span>Вес, грамм</span><input id="g" type="number" step="50" min="0" value="700"></label>
+    <h3>Доставка из Китая</h3>
+    <label class="f"><span>Тариф доставки, $ за кг</span><input id="tar" type="number" step="0.5" min="0" value="15.5"></label>
+    <label class="f"><span>Объёмный вес</span><select id="vm"><option value="none">Не учитывать</option><option value="pct">Запас в %</option><option value="fact">Фактический вес</option></select></label>
+    <label class="f" id="wpr"><span>Запас веса, %</span><input id="wp" type="number" step="5" min="0" value="20"></label>
+    <label class="f" id="xkr"><span>Фактический вес посылки, кг</span><input id="xk" type="number" step="0.1" min="0" placeholder="напр. 5,2"></label>
+    <label class="f"><span>Actual Paid (доставка), $</span><input id="ap" type="number" step="0.01" min="0" placeholder="0"></label>
+    <p class="note" id="vmn"></p>
+    <h3>Продажа</h3>
+    <label class="f"><span>Площадка</span>
+      <select id="plat"><option value="0">Vinted (0%)</option><option value="12.5">Grailed (~12,5%)</option><option value="15">Vestiaire (~15%)</option><option value="c">Своя комиссия</option></select></label>
+    <label class="f"><span>Комиссия, %</span><input id="fee" type="number" step="0.5" min="0" value="0"></label>
+    <div class="f"><label for="sell">Цена продажи</label><div class="pair"><input id="sell" type="number" step="5" min="0" value="300"><select id="sc" aria-label="Валюта цены продажи"><option value="PLN">зл</option><option value="EUR">€</option><option value="USD">$</option><option value="GBP">£</option></select></div></div>
+    <p class="editing" id="edb" hidden></p>
+    <button type="button" id="addl" class="full">+ Добавить в список</button>
+    <p class="note" id="msg2" role="status"></p>
+    <details class="hint">
+      <summary>Подсказка: иксы, ROI, маржа</summary>
+      <p><b>Иксы = Продажа ÷ Себестоимость</b>Купил за 140, продал за 500: ×3,6. Во сколько раз выросли деньги.</p>
+      <p><b>ROI (Return on Investment — возврат инвестиций) = (Доход − Затраты) ÷ Затраты × 100%</b>360 ÷ 140 = 257%. Те же иксы в процентах: ×2 = 100%, ×3 = 200%.</p>
+      <p><b>Маржа = (Доход − Затраты) ÷ Доход × 100%</b>360 ÷ 500 = 72%. Какая часть цены продажи твоя. Помогает понять, сколько можно уступить.</p>
+      <p><b>Actual Paid</b>Сколько реально заплатил за доставку посылки в $. Калькулятор делит эту сумму между вещами списка по их весу и считает реальный тариф.</p>
+    </details>
+    <details>
+      <summary>Курсы валют</summary>
+      <label class="f"><span>1 ¥ = зл</span><input id="rc" type="number" step="0.01" value="0.62"></label>
+      <label class="f"><span>1 $ = зл</span><input id="ru" type="number" step="0.01" value="4.13"></label>
+      <label class="f"><span>1 € = зл</span><input id="rE" type="number" step="0.01" value="4.25"></label>
+      <label class="f"><span>1 £ = зл</span><input id="rG" type="number" step="0.01" value="4.95"></label>
+      <p class="note">Курсы на декабрь 2026, поставщик может считать по своему. Комиссии Grailed и Vestiaire примерные.</p>
+    </details>
+  </section>
+
+  <section aria-label="Расчёт">
+<style>
+.chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.st{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.st small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.st b{font-size:22px;font-weight:800}
+.st span{display:block;font-size:13px;color:var(--mut)}
+.op{align-self:center;font-size:22px;font-weight:800;color:var(--mut)}
+@media(max-width:600px){.chain{grid-template-columns:minmax(0,1fr)}.op{display:none}}
+.key{margin-top:14px;background:var(--y);color:#101418;border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end}
+.key .big{font-size:clamp(42px,7vw,66px);font-weight:800;line-height:1}
+.key small{display:block;font-size:14px;font-weight:700;opacity:.7}
+.key .m{font-size:15px}.key .m b{font-size:22px}
+.badge{display:inline-block;font-size:15px;font-weight:800;padding:4px 12px;border-radius:999px;background:#101418;color:var(--y);margin-top:6px}
+.sold{margin-left:auto}
+.sold label{display:block;font-size:14px;font-weight:700;opacity:.7}
+.sold div{display:flex;align-items:center;gap:6px;margin-top:4px}
+.sold input{width:120px;min-height:48px;border:2px solid #101418;border-radius:12px;padding:6px 10px;font-size:22px;font-weight:800;background:#fff3b0;color:#101418;text-align:right}
+.sold span{font-size:22px;font-weight:800}
+.expl{font-size:14px;color:var(--mut);margin:10px 0 0}
+</style>
+    <div class="chain">
+      <div class="st"><small>Вещь</small><b id="c1">—</b><span id="c1s"></span></div>
+      <div class="op">+</div>
+      <div class="st"><small>Доставка</small><b id="c2">—</b><span id="c2s"></span></div>
+      <div class="op">=</div>
+      <div class="st"><small>Себестоимость</small><b id="c3">—</b><span>всё, что вложил</span></div>
+    </div>
+    <div class="key">
+      <div><small id="kn">Прибыль с вещи</small><span class="big" id="kp">—</span><br><span class="badge" id="kv">—</span></div>
+      <div class="m"><span>Иксы <b id="kx">—</b></span><br><span title="Return on Investment — возврат инвестиций">ROI <b id="kr">—</b></span><br><span>Маржа <b id="km">—</b></span></div>
+      <div class="sold"><label for="sold">Продано за</label><div><input id="sold" type="number" step="5" min="0"><span id="soldc">зл</span></div></div>
+    </div>
+    <p class="expl" id="ex"></p>
+
+<style>
+.scale{margin-top:24px}
+.scale h2,.batch h2,.saved h2{font-size:24px;font-weight:800}
+.sh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--card)}
+.seg button{min-height:38px;background:transparent;color:var(--mut);border-radius:9px;padding:0 16px}
+.seg button.on{background:var(--btn);color:var(--btnink)}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:44px;border-radius:12px;overflow:hidden;margin-top:12px;font-size:13px;font-weight:700}
+.track div{display:flex;align-items:center;justify-content:center;color:#101418}
+.pin{position:absolute;top:-6px;bottom:-6px;width:4px;border-radius:2px;background:var(--ink);transform:translateX(-2px);transition:left .25s}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.t{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.t h4{font-size:14px;color:var(--mut)}
+.t b{display:block;font-size:22px;font-weight:800;margin-top:4px}
+.t span{font-size:13px;color:var(--mut)}
+.t.cur{border:2px solid var(--ink)}
+</style>
+    <div class="scale">
+      <div class="sh"><h2>Насколько хорошая сделка</h2><div class="seg" role="group" aria-label="Строгость оценки"><button type="button" data-m="basic">Basic</button><button type="button" data-m="hard">Hard</button></div></div>
+      <input type="hidden" id="mode" value="hard">
+      <p class="note" id="modeN"></p>
+      <div class="track">
+        <div style="background:#ffb3a8">Минус</div><div style="background:#ffd9a8">Плохо</div><div style="background:#fff0a8">Норм</div><div style="background:#c9efb5">Хорошо</div><div style="background:#8fe0a8">Отлично</div>
+        <i class="pin" id="pin"></i>
+      </div>
+      <div class="tg" id="tg"></div>
+    </div>
+
+<style>
+.batch{margin-top:30px}
+.batch>p{color:var(--mut);margin:4px 0 12px;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.tl{display:flex;flex-wrap:wrap;gap:6px}
+.mini{min-height:38px;padding:0 12px;font-size:14px;font-weight:600;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.mini:hover{background:var(--card)}
+.mini.dng{color:var(--bad)}
+.sv{display:flex;gap:6px;flex-wrap:wrap}
+.sv input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);width:180px}
+button.x{background:transparent;color:var(--mut);padding:0 8px;min-height:36px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{text-align:right;padding:8px 3px;border-bottom:1px solid var(--line)}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:700}
+#tb td{white-space:nowrap}
+#tb tr.sel td{background:var(--selrow)}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@media(min-width:601px){#lt{table-layout:fixed}#lt input{width:100%}}
+#lt th{position:relative}
+.rz{position:absolute;top:0;right:-3px;width:8px;height:100%;cursor:col-resize;z-index:1}
+.rz::after{content:"";position:absolute;top:25%;bottom:25%;left:3px;width:2px;background:var(--line);border-radius:1px}
+.rz:hover::after{background:var(--ink)}
+.q{width:54px;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--bg);text-align:center}
+.q.w{width:68px}
+.ps{width:100%;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:2px 4px;background:var(--bg);font-size:13px}
+.nb{min-height:34px;min-width:30px;padding:0 6px;border-radius:8px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.nmi{width:calc(100% - 30px)!important;min-height:36px;border:1px solid transparent;border-radius:8px;padding:4px 6px;background:transparent;font-weight:700}
+.nmi:hover,.nmi:focus{border-color:var(--line);background:var(--bg)}
+.opn{min-height:32px;padding:0 8px;background:transparent;color:var(--mut)}
+.lv{display:inline-block;font-size:12px;font-weight:800;padding:2px 7px;border-radius:999px;color:#101418;white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.sum div{background:var(--card);border-radius:12px;padding:10px 12px}
+.sum small{display:block;font-size:13px;color:var(--mut)}.sum b{font-size:20px}
+@media(max-width:700px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}#lt{width:100%!important}#cg{display:none}#lt .nmi{width:75%!important}}
+</style>
+    <div class="batch">
+      <h2>Список вещей</h2>
+      <p>Номер или ↗ открывает вещь в панели сверху. Название, количество, юани, вес и продажу можно менять прямо в таблице.</p>
+      <div class="scroll"><table class="stack" id="lt"><colgroup id="cg"></colgroup><thead><tr id="lth"></tr></thead>
+        <tbody id="tb"></tbody></table></div>
+      <div class="sum" id="sum"></div>
+      <div class="tools">
+        <div class="tl">
+          <button class="mini" type="button" id="copy" title="Скопировать итог списка">Копировать</button>
+          <button class="mini" type="button" id="colr" title="Выровнять ширину колонок">Выровнять</button>
+          <button class="mini dng" type="button" id="clear" title="Очистить список">Очистить</button>
+        </div>
+        <form class="sv" id="savef">
+          <input id="pn" type="text" autocomplete="off" placeholder="Название посылки" aria-label="Название посылки">
+          <button type="submit">Сохранить посылку</button>
+        </form>
+      </div>
+      <p class="note" id="msg" role="status"></p>
+    </div>
+
+<style>
+.saved{margin-top:26px}
+.pl{display:grid;gap:8px;margin-top:10px}
+.pc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.pc b{font-size:17px}
+.pname{font-weight:800;font-size:17px;min-height:40px;border:1px solid transparent;border-radius:8px;padding:4px 8px;background:transparent;width:200px}
+.pname:hover,.pname:focus{border-color:var(--line);background:var(--bg)}.pc span{font-size:14px;color:var(--mut)}
+.pc .grow{flex:1}
+.pc.cur{border:2px solid var(--ink);background:var(--card)}
+.pc.pcl{cursor:pointer}.pc.pcl:hover{background:var(--card)}
+.pn{padding:4px 2px}
+</style>
+    <div class="saved">
+      <h2>Сохранённые посылки</h2>
+      <p class="note" id="auto"></p>
+      <div class="pl" id="pl"></div>
+      <details id="trw"><summary id="trs">Удалённые посылки</summary><div class="pl" id="trl"></div></details>
+    </div>
+  </section>
+</main>
+<div class="mbar" id="mbar"><div><small id="mbn">Прибыль</small><b id="mbp">—</b><span id="mbx"></span></div><button type="button" id="mbadd">+ В список</button></div>
+<footer class="w">Flekkk Vinted · калькулятор для ресейлеров</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>// облачная синхронизация: отмечаем изменения локальных данных
+(function(){
+  const KEYS=['rpc6','rpc_parcels','rpc_trash','rpc_cols2'];
+  const set=Storage.prototype.setItem;
+  window.__KEYS=KEYS;window.__set=(k,v)=>set.call(localStorage,k,v);
+  Storage.prototype.setItem=function(k,v){
+    set.call(this,k,v);
+    if(this===localStorage&&KEYS.includes(k)&&!window.__applying){
+      set.call(this,'rpc_ts',String(Date.now()));
+      if(window.cloudDirty)window.cloudDirty();
+    }
+  };
+})();
+</script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const $=id=>document.getElementById(id);
+const F=['cur','sc','mode','cny','pf','g','tar','vm','wp','xk','ap','plat','fee','sell','rc','ru','rE','rG'];
+const v=k=>parseFloat($(k).value)||0;
+const CUR={PLN:['зл',()=>1],EUR:['€',()=>v('rE')],USD:['$',()=>v('ru')],GBP:['£',()=>v('rG')]};
+const K=()=>CUR[$('cur').value][1]()||1,SYM=()=>CUR[$('cur').value][0],RT=c=>CUR[c][1]()||1;
+const SELL=()=>v('sell')*RT($('sc').value);
+const MODES={basic:[50,100,200],hard:[150,200,250]};
+let LV=[],SEL=null,CURP=null;
+const PLAT=[['Vinted 0%','0'],['Grailed 12,5%','12.5'],['Vestiaire 15%','15']];
+const COLS=[['#',38],['Вещь',200],['Шт',44],['¥',58],['Вес, г',60],['Площадка',96],['Себест.',84],['Продажа',72],['Прибыль',86],['Оценка',100],['',28]];
+let CW=COLS.map(c=>c[1]),CWS=false;try{const w=JSON.parse(localStorage.getItem('rpc_cols2')||'null');if(Array.isArray(w)&&w.length===CW.length){CW=w;CWS=true}}catch(e){}
+const BOX=()=>document.querySelector('.scroll').clientWidth;
+function fitName(){CW=COLS.map(c=>c[1]);const W=BOX();if(W>600)CW[1]=Math.max(100,W-CW.reduce((a,b,i)=>i===1?a:a+b,0))}
+function fitAll(){const W=BOX();if(W<=600)return;const t=CW.reduce((a,b)=>a+b,0);if(Math.abs(t-W)<2)return;const k=W/t;CW=CW.map(w=>Math.max(30,Math.round(w*k)));CW[1]+=W-CW.reduce((a,b)=>a+b,0)}
+const saveCW=()=>{try{localStorage.setItem('rpc_cols2',JSON.stringify(CW))}catch(_){}};
+function cols(){$('cg').innerHTML=CW.map(w=>`<col style="width:${w}px">`).join('');$('lt').style.width=CW.reduce((a,b)=>a+b,0)+'px'}
+$('lth').innerHTML=COLS.map((c,i)=>`<th>${c[0]}${i<COLS.length-2?`<span class="rz" data-c="${i}" title="Потяни, чтобы изменить ширину"></span>`:''}</th>`).join('');
+$('lth').addEventListener('pointerdown',e=>{const h=e.target.closest('.rz');if(!h)return;e.preventDefault();const c=+h.dataset.c,x0=e.clientX,w0=CW[c];h.setPointerCapture(e.pointerId);
+  const n0=CW[c+1],mv=ev=>{let d=Math.round(ev.clientX-x0);d=Math.max(30-w0,Math.min(n0-30,d));CW[c]=w0+d;CW[c+1]=n0-d;cols()},up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);saveCW()};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)});
+$('lth').addEventListener('dblclick',e=>{if(!e.target.closest('.rz'))return;fitName();cols();saveCW()});
+addEventListener('resize',()=>{fitAll();cols()});
+let trash=[];try{trash=JSON.parse(localStorage.getItem('rpc_trash')||'[]')}catch(e){}
+let items=[{n:'Ветровка (пример)',c:180,g:600,s:300,q:1},{n:'Худи (пример)',c:120,g:700,s:220,q:1},{n:'Кроссовки (пример)',c:260,g:1400,s:500,q:1}];
+let parcels=[];
+try{const d=JSON.parse(localStorage.getItem('rpc6')||'null')||JSON.parse(localStorage.getItem('rpc5')||'null');if(d){F.forEach(k=>{if(d.f&&d.f[k]!=null&&k!=='xk'||d.f&&k==='xk'&&d.f.vm==='fact')$(k).value=d.f[k]});items=d.i||items}parcels=JSON.parse(localStorage.getItem('rpc_parcels')||'[]')}catch(e){}
+items.forEach(it=>{if(it.f==null)it.f=0});
+if(![...$('vm').options].some(o=>o.value===$('vm').value))$('vm').value='none';
+if(!$('mode').value)$('mode').value='hard';
+const zl=n=>(Math.round(n/K()*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' '+SYM();
+const sg=n=>(n>0?'+':'')+zl(n);
+const kgf=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' кг';
+const xs=r=>'×'+(1+r/100).toFixed(1).replace('.',',').replace(',0','');
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const VM=()=>$('vm').value;
+const TG=()=>items.reduce((a,it)=>a+it.g*(it.q||1),0);
+const AP=()=>v('ap')>0&&TG()>0;
+const TAR=()=>AP()?v('ap')/(TG()/1000):v('tar');
+const FK=()=>{if(AP())return 1;if(VM()==='pct')return 1+v('wp')/100;if(VM()==='fact'){const t=TG();return t&&v('xk')>0?v('xk')*1000/t:1}return 1};
+function cost(cny,g){const it=cny*v('rc')*(1+v('pf')/100),kg=g/1000*FK(),usd=kg*TAR(),sh=usd*v('ru');return{it,kg,usd,sh,tot:it+sh}}
+function res(tot,price,fee=v('fee')){const p=price*(1-fee/100)-tot;return{p,roi:tot?p/tot*100:0,mar:price?p/price*100:0}}
+function setLV(){const t=MODES[$('mode').value]||MODES.hard;LV=[{n:'Минус',min:-Infinity,c:'#ffb3a8'},{n:'Плохо',min:0,c:'#ffd9a8'},{n:'Норм',min:t[0],c:'#fff0a8'},{n:'Хорошо',min:t[1],c:'#c9efb5'},{n:'Отлично',min:t[2],c:'#8fe0a8'}]}
+const lvl=roi=>[...LV].reverse().find(l=>roi>=l.min);
+const need=(tot,roi)=>tot*(1+roi/100)/(1-v('fee')/100||1);
+function save(){try{const f={};F.forEach(k=>f[k]=$(k).value);localStorage.setItem('rpc6',JSON.stringify({f,i:items}))}catch(e){}}
+parcels.forEach((p,k)=>{if(!p.id)p.id=Date.now()+k});
+function saveP(){try{localStorage.setItem('rpc_parcels',JSON.stringify(parcels));localStorage.setItem('rpc_trash',JSON.stringify(trash))}catch(e){}}
+const snap=()=>({i:JSON.parse(JSON.stringify(items)),ap:$('ap').value,xk:$('xk').value,vm:$('vm').value});
+const IF=it=>it.f!=null?+it.f:0;
+const prof=p=>p.i.reduce((a,it)=>{const cc=cost(it.c,it.g);return a+res(cc.tot,it.s,IF(it)).p*(it.q||1)},0),cnt=p=>p.i.reduce((a,it)=>a+(it.q||1),0);
+function draw(){
+  setLV();
+  const c=cost(v('cny'),v('g')),r=res(c.tot,SELL()),L=lvl(r.roi);
+  $('c1').textContent=zl(c.it);$('c1s').textContent=`${v('cny')} ¥ × ${v('rc')} + ${v('pf')}% оплата`;
+  const tag=AP()?' (тариф по Actual Paid)':FK()!==1?` (${FK()>1?'+':''}${((FK()-1)*100).toFixed(0)}% ${VM()==='pct'?'запас':'по факту'})`:'';
+  $('c2').textContent=zl(c.sh);$('c2s').textContent=`${kgf(c.kg)} × $${TAR().toFixed(2)}${tag} = $${c.usd.toFixed(2)}`;
+  $('c3').textContent=zl(c.tot);
+  $('kn').textContent=$('nm').value.trim()?'Прибыль: '+$('nm').value.trim():'Прибыль с вещи';
+  const em=!c.tot;$('kv').hidden=em;
+  $('mbn').textContent=$('nm').value.trim()||'Прибыль с вещи';$('mbp').textContent=em?'—':sg(r.p);$('mbx').textContent=em?'':`${xs(r.roi)} · ${L.n}`;$('mbadd').textContent=SEL!=null&&items[SEL]?'✓ Готово':'+ В список';
+  $('kp').textContent=em?'—':sg(r.p);$('kv').textContent=L.n;
+  $('kx').textContent=em?'—':xs(r.roi);$('kr').textContent=em?'—':r.roi.toFixed(0)+'%';$('km').textContent=em?'—':r.mar.toFixed(0)+'%';$('tg').hidden=em;
+  if(document.activeElement!==$('sold'))$('sold').value=$('sell').value;
+  $('soldc').textContent=CUR[$('sc').value][0];
+  $('ex').textContent=!c.tot?'Впиши цену в юанях и вес, чтобы увидеть расчёт.':r.p>=0?`На каждый вложенный 1 ${SYM()} ты возвращаешь ${(1+r.roi/100).toFixed(2).replace('.',',')} ${SYM()}. Из каждых 100 ${SYM()} продажи ${r.mar.toFixed(0)} ${SYM()} — твой заработок.`:`Продажа не покрывает себестоимость. В ноль выйдешь при цене ${zl(need(c.tot,0))}.`;
+  const t=MODES[$('mode').value]||MODES.hard,B=[-50,0,t[0],t[1],t[2],t[2]+100],x=Math.max(-50,Math.min(B[5]-1,r.roi));let zi=0;while(x>=B[zi+1])zi++;
+  $('pin').style.left=Math.min(99,(zi+(x-B[zi])/(B[zi+1]-B[zi]))/5*100)+'%';
+  $('tg').innerHTML=LV.slice(1).map(l=>{const p=need(c.tot,l.min);return `<div class="t${L.n===l.n?' cur':''}"><h4>${l.n}</h4><b>от ${zl(Math.ceil(p/K())*K())}</b><span>${xs(l.min)} · ROI от ${l.min}% · +${zl(p*(1-v('fee')/100)-c.tot)}</span></div>`}).join('');
+  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===$('mode').value));
+  $('modeN').textContent=($('mode').value==='hard'?'Hard — строгая оценка. ':'Basic — мягкая оценка. ')+`Меньше ${xs(t[0])} — плохо, ${xs(t[0])}–${xs(t[1]).slice(1)} — норм, ${xs(t[1])}–${xs(t[2]).slice(1)} — хорошо, от ${xs(t[2])} — отлично.`;
+  $('wpr').hidden=VM()!=='pct'||AP();$('xkr').hidden=VM()!=='fact'||AP();
+  $('vmn').textContent=AP()?`Actual Paid: $${v('ap')} на ${kgf(TG()/1000)} вещей → реальный тариф $${TAR().toFixed(2)}/кг. Объёмный вес уже внутри этой суммы.`:VM()==='pct'?'Доставка каждой вещи считается дороже на этот процент.':VM()==='fact'?'Впиши вес, который насчитал курьер. Разница в % добавится к доставке каждой вещи.':'Если знаешь, сколько реально заплатил за доставку, впиши Actual Paid: тариф посчитается точно.';
+  let T={c:0,s:0,p:0,g:0,n:0,fee:0};
+  $('tb').innerHTML=items.length?'':`<tr><td colspan="11" data-l="" style="text-align:center;color:var(--mut);padding:22px">Список пуст — заполни вещь слева и нажми «Добавить в список» или Enter.</td></tr>`;
+  if(items.length)$('tb').innerHTML=items.map((it,i)=>{const q=it.q||1,cc=cost(it.c,it.g),rr=res(cc.tot,it.s,IF(it)),l=lvl(rr.roi);T.c+=cc.tot*q;T.s+=it.s*q;T.fee+=it.s*q*IF(it)/100;T.p+=rr.p*q;T.g+=it.g*q;T.n+=q;
+    return `<tr${SEL===i?' class="sel"':''}><td class="cn"><button type="button" class="nb" data-sel="${i}" aria-label="Открыть вещь ${i+1} в панели">${i+1}</button></td><td class="cnm"><input class="nmi" type="text" autocomplete="off" value="${esc(it.n)}" data-f="n" data-i="${i}" aria-label="Название"><button type="button" class="opn" data-sel="${i}" aria-label="Открыть в панели">↗</button></td><td class="cq"><input class="q" type="number" min="1" step="1" value="${q}" data-f="q" data-i="${i}" aria-label="Количество"></td><td class="cc"><input class="q w" type="number" min="0" step="1" value="${it.c}" data-f="c" data-i="${i}" aria-label="Цена, ¥"></td><td class="cg"><input class="q w" type="number" min="0" step="50" value="${it.g}" data-f="g" data-i="${i}" aria-label="Вес, г"></td><td class="cp"><select class="ps" data-f="f" data-i="${i}" aria-label="Площадка">${PLAT.map(o=>`<option value="${o[1]}"${+o[1]===IF(it)?' selected':''}>${o[0]}</option>`).join('')}${PLAT.some(o=>+o[1]===IF(it))?'':`<option value="${IF(it)}" selected>Своя ${IF(it)}%</option>`}</select></td><td class="ct">${zl(cc.tot*q)}</td><td class="cs"><input class="q w" type="number" min="0" step="5" value="${Math.round(it.s/K()*100)/100}" data-f="s" data-i="${i}" aria-label="Продажа за штуку"></td><td class="cpr ${rr.p>=0?'pos':'neg'}">${sg(rr.p*q)}</td><td class="cl"><span class="lv" style="background:${l.c}">${l.n} · ${xs(rr.roi)}</span></td><td class="cx"><button class="x" data-i="${i}" aria-label="Удалить">✕</button></td></tr>`}).join('');
+  const S=[['Вещей',T.n+' шт'],['Вложено',zl(T.c)],['Выручка',zl(T.s)],['Прибыль',sg(T.p)],['Иксы',T.c?'×'+((T.s-T.fee)/T.c).toFixed(1).replace('.',','):'—'],['Средняя прибыль с вещи',T.n?sg(T.p/T.n):'—'],['Общий вес',kgf(T.g/1000)]];
+  if(AP())S.push(['Actual Paid',`$${v('ap')} ≈ ${zl(v('ap')*v('ru'))}`],['Реальный тариф',`$${TAR().toFixed(2)} за кг`]);
+  else if(VM()==='fact'&&v('xk')>0&&T.g){const d=v('xk')-T.g/1000,pc=d/(T.g/1000)*100;S.push(['Фактический вес',kgf(v('xk'))],['Разница',`${d>=0?'+':''}${kgf(d)} (${pc>=0?'+':''}${pc.toFixed(0)}%)`],[d>=0?'Доплата за доставку':'Экономия на доставке',zl(Math.abs(d)*v('tar')*v('ru'))])}
+  $('sum').innerHTML=items.length?S.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join(''):'';
+  window._T=T;
+  const on=SEL!=null&&items[SEL];$('edb').hidden=!on;if(on)$('edb').textContent=`Редактируешь вещь №${SEL+1}: изменения сразу сохраняются в списке.`;
+  $('addl').textContent=on?'✓ Готово — новая вещь':'+ Добавить в список';
+  {const P=parcels.find(p=>p.id===CURP);if(P){Object.assign(P,snap());saveP()}else CURP=null;
+   $('auto').textContent=P?`Открыта «${P.name}» — все изменения сохраняются в неё автоматически.`:'';}
+  $('pl').innerHTML=parcels.length?parcels.map((p,i)=>`<div class="pc pcl${CURP===p.id?' cur':''}" data-po="${i}" role="button" tabindex="0" title="Клик — открыть, двойной клик по названию — переименовать"><b class="pn" data-pr="${i}">${esc(p.name)}</b><span class="grow">${esc(p.d)} · ${cnt(p)} шт · прибыль ≈ ${sg(prof(p))}</span><button type="button" class="x" data-pd="${i}" aria-label="Удалить посылку">✕</button></div>`).join(''):'<p class="note">Пока нет сохранённых посылок. Собери список и нажми «Сохранить посылку».</p>';
+  $('trs').textContent=`Удалённые посылки (${trash.length})`;$('trw').hidden=!trash.length;
+  $('trl').innerHTML=trash.map((p,i)=>`<div class="pc"><b>${esc(p.name)}</b><span class="grow">${esc(p.d)} · ${cnt(p)} шт · прибыль ≈ ${sg(prof(p))}</span><button type="button" class="sec" data-tr="${i}">Восстановить</button><button type="button" class="x" data-tx="${i}" aria-label="Удалить навсегда">✕</button></div>`).join('');
+  save();
+}
+function syncSel(){if(SEL==null||!items[SEL])return;const it=items[SEL];it.n=$('nm').value.trim()||it.n;it.c=v('cny');it.g=v('g');it.s=SELL();it.f=v('fee')}
+function openItem(i){const it=items[i];if(!it)return;SEL=i;$('fee').value=IF(it);$('plat').value=PLAT.some(o=>+o[1]===IF(it))?String(PLAT.find(o=>+o[1]===IF(it))[1]):'c';$('nm').value=it.n;$('cny').value=it.c;$('g').value=it.g;$('sell').value=Math.round(it.s/RT($('sc').value)*100)/100;draw();
+  const tgt=window.innerWidth<880?document.querySelector('.panel'):document.querySelector('.chain');tgt.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function blank(){$('nm').value='';$('cny').value='';$('g').value=''}
+const msg=t=>{$('msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('msg').textContent='',2500)};
+F.filter(k=>k!=='cur').forEach(k=>$(k).addEventListener('input',()=>{if(['cny','g','sell','sc'].includes(k))syncSel();draw()}));
+$('cur').addEventListener('change',draw);
+$('nm').addEventListener('input',()=>{syncSel();draw()});
+$('sold').addEventListener('input',()=>{$('sell').value=$('sold').value;syncSel();draw()});
+$('sold').addEventListener('blur',draw);
+$('plat').addEventListener('change',()=>{if($('plat').value!=='c')$('fee').value=$('plat').value;syncSel();draw()});
+$('fee').addEventListener('input',()=>{$('plat').value='c';syncSel();draw()});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('mode').value=b.dataset.m;draw()});
+$('addl').addEventListener('click',()=>{
+  if(SEL!=null){SEL=null;blank();draw();$('addl').blur();return}
+  const n=$('nm').value.trim()||'Вещь '+(items.length+1);items.push({n,c:v('cny'),g:v('g'),s:SELL(),q:1,f:v('fee')});blank();draw();$('addl').blur();
+  $('msg2').textContent=`«${n}» добавлено в список`;clearTimeout(window._m2);window._m2=setTimeout(()=>$('msg2').textContent='',2500)});
+$('colr').addEventListener('click',()=>{fitName();cols();saveCW();msg('Колонки выровнены')});
+['nm','cny','g','sell'].forEach(k=>$(k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addl').click()}}));
+$('mbadd').addEventListener('click',()=>$('addl').click());
+$('clear').addEventListener('click',()=>{CURP=null;items=[];SEL=null;draw();msg('Список очищен')});
+$('tb').addEventListener('change',e=>{const t=e.target,f=t.dataset.f,i=t.dataset.i;if(!f||i==null)return;const it=items[+i],val=parseFloat(t.value)||0;
+  if(f==='n'){it.n=t.value.trim()||it.n;if(SEL===+i)$('nm').value=it.n}else if(f==='q')it.q=Math.max(1,Math.round(val));else if(f==='f'){it.f=val;if(SEL===+i){$('fee').value=val;$('plat').value=PLAT.some(o=>+o[1]===val)?String(val):'c'}}else if(f==='s')it.s=val*K();else it[f]=Math.max(0,val);
+  if(SEL===+i){$('cny').value=it.c;$('g').value=it.g;$('sell').value=Math.round(it.s/RT($('sc').value)*100)/100}draw()});
+$('tb').addEventListener('click',e=>{const o=e.target.closest('button[data-sel]');if(o){openItem(+o.dataset.sel);return}const b=e.target.closest('button[data-i]');if(!b)return;const k=+b.dataset.i;items.splice(k,1);if(SEL===k){SEL=null;blank()}else if(SEL>k)SEL--;draw()});
+$('savef').addEventListener('submit',e=>{e.preventDefault();if(!items.length){msg('Список пуст');return}
+  const name=$('pn').value.trim()||'Посылка '+(parcels.length+trash.length+1),d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+  const p={id:Date.now(),name,d:ds,...snap()};parcels.unshift(p);CURP=p.id;saveP();$('pn').value='';draw();msg(`Посылка «${name}» сохранена`)});
+function openP(k){const p=parcels[k];if(!p||CURP===p.id)return;items=JSON.parse(JSON.stringify(p.i));items.forEach(it=>{if(it.f==null)it.f=0});$('ap').value=p.ap||'';$('xk').value=p.xk||'';$('vm').value=p.vm||'none';SEL=null;CURP=p.id;blank();draw();document.querySelector('.batch').scrollIntoView({behavior:'smooth',block:'start'});msg(`Открыта посылка «${p.name}»`)}
+$('pl').addEventListener('click',e=>{if(e.target.closest('input'))return;const d=e.target.closest('button[data-pd]');
+  if(d){e.stopPropagation();const k=+d.dataset.pd,[p]=parcels.splice(k,1);trash.unshift(p);if(p.id===CURP)CURP=null;saveP();draw();msg(`«${p.name}» перенесена в удалённые`);return}
+  const c=e.target.closest('[data-po]');if(!c||e.detail>1)return;clearTimeout(window._pt);const k=+c.dataset.po;window._pt=setTimeout(()=>openP(k),220)});
+$('pl').addEventListener('keydown',e=>{const c=e.target.closest('.pc[data-po]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(+c.dataset.po)}});
+$('pl').addEventListener('dblclick',e=>{const b=e.target.closest('.pn');if(!b)return;clearTimeout(window._pt);const k=+b.dataset.pr,inp=document.createElement('input');inp.className='pname';inp.value=parcels[k].name;inp.setAttribute('aria-label','Название посылки');b.replaceWith(inp);inp.focus();inp.select();
+  const done=ok=>{if(ok)parcels[k].name=inp.value.trim()||parcels[k].name;saveP();draw()};inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')done(true);if(ev.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true))});
+$('trl').addEventListener('click',e=>{const rb=e.target.closest('button[data-tr]'),xb=e.target.closest('button[data-tx]');
+  if(rb){const [p]=trash.splice(+rb.dataset.tr,1);parcels.unshift(p);saveP();draw();msg(`«${p.name}» восстановлена`)}
+  if(xb){trash.splice(+xb.dataset.tx,1);saveP();draw()}});
+$('copy').addEventListener('click',async()=>{const T=window._T||{c:0,s:0,p:0,n:0};
+  const txt=((parcels.find(p=>p.id===CURP)||{}).name?parcels.find(p=>p.id===CURP).name+'\n':'')+items.map((it,k)=>{const q=it.q||1,cc=cost(it.c,it.g),rr=res(cc.tot,it.s,IF(it));return `${k+1}. ${it.n} ×${q}: ${it.c}¥, ${it.g}г → себест. ${zl(cc.tot*q)}, продажа ${zl(it.s*q)}, прибыль ${sg(rr.p*q)} (${lvl(rr.roi).n})`}).join('\n')+`\nИТОГО: ${T.n} шт, вложено ${zl(T.c)}, выручка ${zl(T.s)}, прибыль ${sg(T.p)}`;
+  try{await navigator.clipboard.writeText(txt);msg('Скопировано')}catch(e){msg('Не удалось скопировать')}});
+if(!CWS)fitName();else fitAll();cols();draw();
+}
+</script>
+<script>// вход и облако (Supabase)
+(function(){
+  const SB_URL='https://qtlonadldeovrdhvfebi.supabase.co',SB_KEY='sb_publishable_8Xc40X-ENWhukWk8Fy8QUA_PK3g8xp4',GOOGLE=false;
+  const $=id=>document.getElementById(id),KEYS=window.__KEYS,raw=window.__set;
+  const acb=$('acb'),dlg=$('auth'),menu=$('amenu');
+  if(!window.supabase||SB_URL.startsWith('__')){acb.hidden=true;return}
+  const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  let USER=null,T=null,MAIL='';
+  const st=s=>{if(!USER){acb.innerHTML='<i></i>Войти';acb.className='acb';return}
+    acb.className='acb on '+s;acb.innerHTML='<i></i>'+({ok:'В облаке',wait:'Сохраняю…',err:'Нет связи'}[s]||'В облаке')};
+  const snap=()=>{const o={};KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)o[k]=v});return o};
+  const same=(a,b)=>KEYS.every(k=>(a[k]??null)===(b[k]??null));
+  async function push(){
+    if(!USER)return;
+    const {error}=await sb.from('user_data').upsert({user_id:USER.id,data:snap(),updated_at:new Date(+localStorage.getItem('rpc_ts')||Date.now()).toISOString()});
+    st(error?'err':'ok');if(error)console.warn(error);
+  }
+  window.cloudDirty=()=>{if(!USER)return;st('wait');clearTimeout(T);T=setTimeout(push,700)};
+  function apply(d){window.__applying=true;KEYS.forEach(k=>{if(d[k]!=null)raw(k,d[k]);else localStorage.removeItem(k)});window.__applying=false}
+  function ids(s){try{return JSON.parse(s||'[]')}catch(e){return[]}}
+  async function pull(){
+    st('wait');
+    const {data,error}=await sb.from('user_data').select('data,updated_at').eq('user_id',USER.id).maybeSingle();
+    if(error){st('err');console.warn(error);return}
+    const owner=localStorage.getItem('rpc_owner'),loc=snap();
+    if(!data){raw('rpc_owner',USER.id);await push();return}           // первый вход: переносим локальные данные
+    const d=data.data||{};
+    if(owner===USER.id){
+      if(same(d,loc)){st('ok');return}
+      const lt=+localStorage.getItem('rpc_ts')||0,ct=Date.parse(data.updated_at)||0;
+      if(lt>ct){await push();return}                                   // локально новее
+      apply(d);location.reload();return;
+    }
+    // гостевые данные + облако: объединяем посылки, остальное берём из облака
+    const m=Object.assign({},d);
+    ['rpc_parcels','rpc_trash'].forEach(k=>{const c=ids(d[k]),l=ids(loc[k]),have=new Set(c.map(p=>p.id));
+      const add=l.filter(p=>p&&!have.has(p.id));if(add.length)m[k]=JSON.stringify(c.concat(add))});
+    apply(m);raw('rpc_owner',USER.id);raw('rpc_ts',String(Date.now()));
+    if(!same(m,d))await push();
+    location.reload();
+  }
+  sb.auth.onAuthStateChange((ev,s)=>{
+    const u=s&&s.user||null,was=USER&&USER.id;USER=u;st('ok');
+    if(u&&u.id!==was&&(ev==='INITIAL_SESSION'||ev==='SIGNED_IN')){dlg.hidden=true;setTimeout(pull,0)}
+    if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname);
+  });
+  // окно входа
+  let REG=false;
+  const msg=(e,i)=>{$('aer').textContent=e||'';$('ainf').textContent=i||''};
+  const mode=r=>{REG=r;$('ah').textContent=r?'Регистрация':'Вход';$('aok').textContent=r?'Создать аккаунт':'Войти';
+    $('asw').textContent=r?'Уже есть аккаунт? Войти':'Нет аккаунта? Регистрация';$('apw').autocomplete=r?'new-password':'current-password';$('afg').hidden=r;msg()};
+  const step=n=>{$('as1').hidden=n!==1;$('as2').hidden=n!==2;msg()};
+  acb.onclick=()=>{if(USER){menu.hidden=!menu.hidden;$('amail').textContent=USER.email||'';return}step(1);mode(false);dlg.hidden=false;setTimeout(()=>$('aem').focus(),50)};
+  document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#amenu,#acb'))menu.hidden=true});
+  $('ax').onclick=()=>dlg.hidden=true;
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.hidden=true});
+  $('asw').onclick=()=>mode(!REG);
+  $('ago').hidden=!GOOGLE;
+  $('ago').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  const RU=m=>/Invalid login/i.test(m)?'Неверная почта или пароль':/already registered|already exists/i.test(m)?'Такая почта уже зарегистрирована — нажми «Войти»':
+    /least 6|weak|short/i.test(m)?'Пароль слишком короткий (минимум 6 символов)':/rate|seconds|many/i.test(m)?'Слишком часто. Подожди минуту.':/fetch|network/i.test(m)?'Нет связи с сервером':m;
+  async function go(){
+    const em=$('aem').value.trim(),pw=$('apw').value;
+    if(!/^\S+@\S+\.\S+$/.test(em))return msg('Проверь почту');if(pw.length<6)return msg('Пароль от 6 символов');
+    $('aok').disabled=true;msg();
+    const r=REG?await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email:em,password:pw});
+    $('aok').disabled=false;
+    if(r.error)return msg(RU(r.error.message));
+    if(REG&&!r.data.session)return msg('','Аккаунт создан. Подтверди почту по ссылке в письме и войди.');
+    if(REG&&r.data.user&&r.data.user.identities&&!r.data.user.identities.length)return msg('Такая почта уже зарегистрирована — нажми «Войти»');
+    $('apw').value='';dlg.hidden=true;
+  }
+  $('aok').onclick=go;['aem','apw'].forEach(k=>$(k).onkeydown=e=>{if(e.key==='Enter')go()});
+  $('afg').onclick=async()=>{const em=$('aem').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return msg('Впиши почту, и мы пришлём ссылку для сброса');
+    const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+    error?msg(RU(error.message)):msg('','Ссылка для нового пароля отправлена на почту (проверь «Спам»).')};
+  $('anok').onclick=async()=>{const pw=$('anp').value;if(pw.length<6)return msg('Пароль от 6 символов');
+    const {error}=await sb.auth.updateUser({password:pw});error?msg(RU(error.message)):(msg('','Пароль обновлён'),setTimeout(()=>dlg.hidden=true,900))};
+  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){step(2);dlg.hidden=false}});
+  $('aout').onclick=async()=>{menu.hidden=true;await sb.auth.signOut();KEYS.concat(['rpc_owner','rpc_ts']).forEach(k=>localStorage.removeItem(k));location.reload()};
+  addEventListener('online',()=>{if(USER)push()});
+  st('ok');
+})();
+</script>
+</body>
+</html>
