@@ -143,72 +143,6 @@ summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mut);min-heigh
 @media(max-width:760px){.pr{grid-template-columns:auto 1fr}.pb{grid-column:1/-1}.pb .sb{flex:1;justify-content:center}}
 @media(max-width:600px){.soc span{display:none}.soc{padding:6px}.pr{padding:18px;gap:14px}.pr img{width:56px;height:56px}.pt b{font-size:18px}}
 </style>
-<header class="w">
-<button id="acb" class="acb" type="button"><i></i>Войти</button>
-<div id="amenu" hidden><small id="amail"></small><button id="aout" class="ab g" type="button">Выйти</button></div>
-<div id="auth" hidden><div class="box">
-<button id="ax" type="button" aria-label="Закрыть">×</button>
-<div id="as1"><h3 id="ah">Вход</h3><p id="apx">Посылки и вещи сохранятся в облаке и будут на телефоне и компьютере.</p>
-<input id="aem" type="email" placeholder="Почта" autocomplete="email" inputmode="email">
-<input id="apw" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password" style="margin-top:10px">
-<button id="aok" class="ab" type="button">Войти</button>
-<button id="ago" class="ab g" type="button" hidden>Войти через Google</button>
-<div class="arow"><button id="asw" class="alink" type="button">Нет аккаунта? Регистрация</button><button id="afg" class="alink" type="button">Забыл пароль</button></div></div>
-<div id="as2" hidden><h3>Новый пароль</h3><p>Придумай новый пароль для входа.</p>
-<input id="anp" type="password" placeholder="Новый пароль" autocomplete="new-password">
-<button id="anok" class="ab" type="button">Сохранить пароль</button></div>
-<div id="aer"></div><div id="ainf"></div></div></div>
-
-  <div class="hl">
-    <div class="brow"><div class="brand lg"><img src="data:image/webp;base64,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" alt="">Flekkk Vinted</div><a class="soc" href="https://www.tiktok.com/@flekkk.vinted" target="_blank" rel="noopener" aria-label="TikTok @flekkk.vinted"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span>TikTok</span></a><a class="soc" href="https://t.me/flekkk_vinted" target="_blank" rel="noopener" aria-label="Telegram канал"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.4c.6.4 1.4.1 1.6-.6L22.9 4.8c.2-.9-.6-1.6-1.4-1.3zM9.6 14.3l-.4 3.6-1.3-4.3 10-6.4z" fill="currentColor"/></svg><span>Telegram</span></a></div>
-    <h1>Калькулятор прибыли ресейлера</h1>
-    <p>Считай вещи из Китая до покупки: себестоимость с доставкой, чистая прибыль и оценка сделки. Собирай посылки и смотри итог.</p>
-  </div>
-  <ol class="steps"><li><b>1</b>Цена в ¥ и вес</li><li><b>2</b>Доставка и площадка</li><li><b>3</b>Прибыль и оценка</li></ol>
-</header>
-
-<main class="w app">
-  <section class="panel" aria-label="Данные о вещи">
-    <h3>Валюта</h3>
-    <label class="f"><span>Считать в</span><select id="cur"><option value="PLN">Злотые (зл)</option><option value="EUR">Евро (€)</option><option value="USD">Доллары ($)</option><option value="GBP">Фунты (£)</option></select></label>
-    <h3>Вещь</h3>
-    <label class="f"><span>Название</span><input id="nm" class="t" type="text" autocomplete="off" placeholder="напр. Ветровка Arc"></label>
-    <label class="f"><span>Цена в Китае, ¥</span><input id="cny" type="number" step="1" min="0" value="180"></label>
-    <label class="f"><span>Комиссия за оплату, %</span><input id="pf" type="number" step="0.5" min="0" value="3"></label>
-    <label class="f"><span>Вес, грамм</span><input id="g" type="number" step="50" min="0" value="700"></label>
-    <h3>Доставка из Китая</h3>
-    <label class="f"><span>Тариф доставки, $ за кг</span><input id="tar" type="number" step="0.5" min="0" value="15.5"></label>
-    <label class="f"><span>Объёмный вес</span><select id="vm"><option value="none">Не учитывать</option><option value="pct">Запас в %</option><option value="fact">Фактический вес</option></select></label>
-    <label class="f" id="wpr"><span>Запас веса, %</span><input id="wp" type="number" step="5" min="0" value="20"></label>
-    <label class="f" id="xkr"><span>Фактический вес посылки, кг</span><input id="xk" type="number" step="0.1" min="0" placeholder="напр. 5,2"></label>
-    <label class="f"><span>Actual Paid (доставка), $</span><input id="ap" type="number" step="0.01" min="0" placeholder="0"></label>
-    <p class="note" id="vmn"></p>
-    <h3>Продажа</h3>
-    <label class="f"><span>Площадка</span>
-      <select id="plat"><option value="0">Vinted (0%)</option><option value="12.5">Grailed (~12,5%)</option><option value="15">Vestiaire (~15%)</option><option value="c">Своя комиссия</option></select></label>
-    <label class="f"><span>Комиссия, %</span><input id="fee" type="number" step="0.5" min="0" value="0"></label>
-    <div class="f"><label for="sell">Цена продажи</label><div class="pair"><input id="sell" type="number" step="5" min="0" value="300"><select id="sc" aria-label="Валюта цены продажи"><option value="PLN">зл</option><option value="EUR">€</option><option value="USD">$</option><option value="GBP">£</option></select></div></div>
-    <p class="editing" id="edb" hidden></p>
-    <button type="button" id="addl" class="full">+ Добавить в список</button>
-    <p class="note" id="msg2" role="status"></p>
-    <details class="hint">
-      <summary>Подсказка: иксы, ROI, маржа</summary>
-      <p><b>Иксы = Продажа ÷ Себестоимость</b>Купил за 140, продал за 500: ×3,6. Во сколько раз выросли деньги.</p>
-      <p><b>ROI (Return on Investment — возврат инвестиций) = (Доход − Затраты) ÷ Затраты × 100%</b>360 ÷ 140 = 257%. Те же иксы в процентах: ×2 = 100%, ×3 = 200%.</p>
-      <p><b>Маржа = (Доход − Затраты) ÷ Доход × 100%</b>360 ÷ 500 = 72%. Какая часть цены продажи твоя. Помогает понять, сколько можно уступить.</p>
-      <p><b>Actual Paid</b>Сколько реально заплатил за доставку посылки в $. Калькулятор делит эту сумму между вещами списка по их весу и считает реальный тариф.</p>
-    </details>
-    <details>
-      <summary>Курсы валют</summary>
-      <label class="f"><span>1 ¥ = зл</span><input id="rc" type="number" step="0.01" value="0.62"></label>
-      <label class="f"><span>1 $ = зл</span><input id="ru" type="number" step="0.01" value="4.13"></label>
-      <label class="f"><span>1 € = зл</span><input id="rE" type="number" step="0.01" value="4.25"></label>
-      <label class="f"><span>1 £ = зл</span><input id="rG" type="number" step="0.01" value="4.95"></label>
-      <p class="note">Курсы на декабрь 2026, поставщик может считать по своему. Комиссии Grailed и Vestiaire примерные.</p>
-    </details>
-  </section>
-
-  <section aria-label="Расчёт">
 <style>
 .chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
 .st{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -229,20 +163,6 @@ summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mut);min-heigh
 .sold span{font-size:22px;font-weight:800}
 .expl{font-size:14px;color:var(--mut);margin:10px 0 0}
 </style>
-    <div class="chain">
-      <div class="st"><small>Вещь</small><b id="c1">—</b><span id="c1s"></span></div>
-      <div class="op">+</div>
-      <div class="st"><small>Доставка</small><b id="c2">—</b><span id="c2s"></span></div>
-      <div class="op">=</div>
-      <div class="st"><small>Себестоимость</small><b id="c3">—</b><span>всё, что вложил</span></div>
-    </div>
-    <div class="key">
-      <div><small id="kn">Прибыль с вещи</small><span class="big" id="kp">—</span><br><span class="badge" id="kv">—</span></div>
-      <div class="m"><span>Иксы <b id="kx">—</b></span><br><span title="Return on Investment — возврат инвестиций">ROI <b id="kr">—</b></span><br><span>Маржа <b id="km">—</b></span></div>
-      <div class="sold"><label for="sold">Продано за</label><div><input id="sold" type="number" step="5" min="0"><span id="soldc">зл</span></div></div>
-    </div>
-    <p class="expl" id="ex"></p>
-
 <style>
 .scale{margin-top:24px}
 .scale h2,.batch h2,.saved h2{font-size:24px;font-weight:800}
@@ -261,17 +181,6 @@ summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mut);min-heigh
 .t span{font-size:13px;color:var(--mut)}
 .t.cur{border:2px solid var(--ink)}
 </style>
-    <div class="scale">
-      <div class="sh"><h2>Насколько хорошая сделка</h2><div class="seg" role="group" aria-label="Строгость оценки"><button type="button" data-m="basic">Basic</button><button type="button" data-m="hard">Hard</button></div></div>
-      <input type="hidden" id="mode" value="hard">
-      <p class="note" id="modeN"></p>
-      <div class="track">
-        <div style="background:#ffb3a8">Минус</div><div style="background:#ffd9a8">Плохо</div><div style="background:#fff0a8">Норм</div><div style="background:#c9efb5">Хорошо</div><div style="background:#8fe0a8">Отлично</div>
-        <i class="pin" id="pin"></i>
-      </div>
-      <div class="tg" id="tg"></div>
-    </div>
-
 <style>
 .batch{margin-top:30px}
 .batch>p{color:var(--mut);margin:4px 0 12px;font-size:15px}
@@ -319,27 +228,6 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 @media(max-width:700px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}#lt{width:100%!important}#cg{display:none}#lt .nmi{width:75%!important}}
 </style>
-    <div class="batch">
-      <h2>Список вещей</h2>
-      <p>Номер или ↗ открывает вещь в панели сверху. Название, количество, юани, вес и продажу можно менять прямо в таблице.</p>
-      <div class="scroll"><table class="stack" id="lt"><colgroup id="cg"></colgroup><thead><tr id="lth"></tr></thead>
-        <tbody id="tb"></tbody></table></div>
-      <div class="sum" id="sum"></div>
-      <div class="tools">
-        <div class="tl">
-          <button class="mini" type="button" id="copy" title="Скопировать итог списка">Копировать</button>
-          <button class="mini" type="button" id="colr" title="Выровнять ширину колонок">Выровнять</button>
-          <button class="mini dng" type="button" id="clear" title="Очистить список">Очистить</button>
-          <button class="mini" type="button" id="xfer" title="Перенести вещи и посылки на другое устройство или сайт">Перенос данных</button>
-        </div>
-        <form class="sv" id="savef">
-          <input id="pn" type="text" autocomplete="off" placeholder="Название посылки" aria-label="Название посылки">
-          <button type="submit">Сохранить посылку</button>
-        </form>
-      </div>
-      <p class="note" id="msg" role="status"></p>
-    </div>
-
 <style>
 .saved{margin-top:26px}
 .pl{display:grid;gap:8px;margin-top:10px}
@@ -352,25 +240,288 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 .pc.pcl{cursor:pointer}.pc.pcl:hover{background:var(--card)}
 .pn{padding:4px 2px}
 </style>
-    <div class="saved">
-      <h2>Сохранённые посылки</h2>
-      <p class="note" id="auto"></p>
-      <div class="pl" id="pl"></div>
-      <details id="trw"><summary id="trs">Удалённые посылки</summary><div class="pl" id="trl"></div></details>
+<style>
+/* ===== Новый интерфейс: меню и разделы ===== */
+body{padding:0}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px;padding:20px 12px;border-right:1px solid var(--line);background:var(--card)}
+.sb1{display:flex;align-items:center;gap:10px;padding:0 8px}
+.sb1 img{width:38px;height:38px;border-radius:50%}
+.sb1 b{display:block;font-size:16px;font-weight:800;line-height:1.2}.sb1 small{display:block;font-size:12px;color:var(--mut)}
+.snav{display:flex;flex-direction:column;gap:4px}
+.ni{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border-radius:12px;background:transparent;color:var(--mut);font-size:15px;font-weight:700;text-align:left}
+.ni svg{width:20px;height:20px;flex:none}
+.ni:hover{background:var(--bg);color:var(--ink)}
+.ni.on{background:var(--y);color:#101418}
+.nc{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;line-height:20px;min-width:22px;text-align:center;border-radius:999px;padding:0 6px;background:var(--ink);color:var(--bg)}
+.nc:empty{display:none}
+.ni.on .nc{background:#101418;color:var(--y)}
+.sfoot{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.sl{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600}
+.sl svg{width:18px;height:18px}.sl:hover{background:var(--bg);color:var(--ink)}
+.mainc{min-width:0;padding:0 32px 48px;max-width:1180px}
+.top{display:flex;align-items:center;gap:12px;min-height:76px}
+.top h1{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.tb1{display:none}
+.topr{margin-left:auto;position:relative;display:flex;align-items:center}
+.topr .acb{position:static}
+.topr #amenu{top:50px;right:0}
+.view{padding-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card>h3{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin:0 0 12px}
+.card>*+*:not(h3+*){margin-top:12px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>span,.fld>label{font-size:13px;font-weight:600;color:var(--mut)}
+.fld input,.fld select,.pair input,.pair select{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:600;text-align:left}
+.fld input:focus,.fld select:focus{border-color:var(--ink);outline:none}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px;width:100%}
+.note{font-size:13px;color:var(--mut)}
+#vmn,#ex,#modeN{display:none}
+.pbtn{width:100%;min-height:50px;border-radius:14px;background:var(--y);color:#101418;font-size:16px;font-weight:800}
+.pbtn:hover{filter:brightness(1.04)}
+.gbtn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;font-weight:700}
+.gbtn:hover{background:var(--card)}.gbtn.dng{color:var(--bad)}.gbtn.wide{width:100%}
+.editing{margin:0;border-radius:12px;padding:10px 12px}
+/* калькулятор */
+.calcg{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.calcg>.col:last-child{position:sticky;top:16px}
+.key{margin:0}
+.chainc .chain{gap:8px}
+.chainc .st{border:0;padding:0}
+.chainc .st b{font-size:20px}
+.scale{margin:0}.scale .track{margin-top:0}.scale .tg{margin-top:12px}
+.scale .t{background:var(--bg)}
+/* посылка */
+.vsub{margin:0 0 14px;color:var(--mut);font-size:14px}.vsub:empty{display:none}
+.batch .sum{margin:0 0 14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.batch .sum div{border:1px solid var(--line)}
+.tcard{padding:4px 14px}
+.tcard table{margin:0}
+.empty{margin:18px 0;text-align:center;color:var(--mut);font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.sv{display:flex;gap:8px;flex:1 1 320px;max-width:480px}
+.sv input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);width:auto;font-size:16px}
+.sv .pbtn{width:auto;min-height:46px;padding:0 22px;font-size:15px}
+.tl{display:flex;gap:8px;flex-wrap:wrap}
+/* мои посылки */
+.saved .pl{margin-top:0}
+.saved .pc{background:var(--card);padding:14px 16px}
+.saved details{margin-top:18px}
+/* настройки */
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.sgrid .seg{align-self:flex-start}
+.hint p{font-size:14px;margin:0}.hint p+p{margin-top:10px}.hint b{display:block}
+.promo2{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:#101418;border-color:#101418;color:#fff}
+.promo2>*+*:not(h3+*){margin-top:0}
+.promo2 img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 3px var(--y)}
+.promo2 b{font-size:17px;font-weight:800}.promo2 p{margin:4px 0 0;color:#c9ced6;font-size:14px}
+.pb2{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:none}
+@media(min-width:881px){.mbar{display:none!important}}
+@media(max-width:1100px) and (min-width:881px){.calcg{grid-template-columns:minmax(0,1fr)}.calcg>.col:last-child{position:static}.batch .sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* телефон и планшет */
+@media(max-width:880px){
+  .shell{display:block}.side{display:none}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  body.v-calc{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
+  .mainc{padding:0 14px 16px}
+  .top{position:sticky;top:0;z-index:30;min-height:58px;margin:0 -14px 14px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .tb1{display:flex;align-items:center;gap:8px}.tb1 img{width:30px;height:30px;border-radius:50%}.tb1 b{font-size:16px;font-weight:800}
+  .top h1{display:none}
+  .topr .acb{top:auto;right:auto}
+  .calcg{grid-template-columns:minmax(0,1fr);gap:14px}.calcg>.col:last-child{position:static}
+  .card{padding:14px;border-radius:16px}
+  .sgrid{grid-template-columns:minmax(0,1fr)}
+  .promo2{grid-template-columns:auto minmax(0,1fr)}.pb2{grid-column:1/-1}.pb2 .sb{flex:1;justify-content:center}
+  .bar{flex-direction:column;align-items:stretch}.sv{max-width:none;flex-basis:auto}.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tl .gbtn{padding:0 6px}
+  .batch .sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.batch .sum div{padding:8px 12px}
+  #colr{display:none}.saved .pc .x{margin-left:auto}.saved .pc{gap:4px 12px}.tl{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .tcard{padding:0;border:0;background:transparent}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .ti{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:2px;background:transparent;color:var(--mut);font-size:11px;font-weight:700;border-radius:12px}
+  .ti svg{width:46px;height:28px;padding:3px 12px;border-radius:999px;box-sizing:border-box}
+  .ti.on{color:var(--ink)}.ti.on svg{background:var(--y);color:#101418}
+  .ti .nc{position:absolute;top:0;left:calc(50% + 10px);margin:0;font-size:11px;line-height:18px;min-width:18px}
+  .mbar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--y);color:#101418;padding:10px 12px 10px 16px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .mbar small{display:block;font-size:12px;font-weight:700;opacity:.7}.mbar b{font-size:22px;font-weight:800}.mbar span{font-size:13px;font-weight:700;margin-left:8px}
+  .mbar button{background:#101418;color:#fff;min-height:46px;border-radius:12px}
+  body:not(.v-calc) .mbar{display:none}
+}
+
+</style>
+
+<div class="shell">
+<aside class="side">
+  <div class="sb1"><img src="data:image/webp;base64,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" alt=""><div><b>Flekkk Vinted</b><small>калькулятор ресейлера</small></div></div>
+  <nav class="snav" aria-label="Разделы"><button type="button" class="ni" data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7.5h7M8.5 12h1M12 12h0M15.5 12h0M8.5 16h1M12 16h0M15.5 16h0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Калькулятор</span></button><button type="button" class="ni" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z M4 8.5 12 13l8-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Посылка</span><em class="nc" data-nc></em></button><button type="button" class="ni" data-v="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Мои посылки</span></button><button type="button" class="ni" data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Настройки</span></button></nav>
+  <div class="sfoot">
+    <a class="sl" href="https://www.tiktok.com/@flekkk.vinted" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>TikTok</a>
+    <a class="sl" href="https://t.me/flekkk_vinted" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.4c.6.4 1.4.1 1.6-.6L22.9 4.8c.2-.9-.6-1.6-1.4-1.3zM9.6 14.3l-.4 3.6-1.3-4.3 10-6.4z" fill="currentColor"/></svg>Telegram</a>
+  </div>
+</aside>
+<div class="mainc">
+  <header class="top">
+    <div class="tb1"><img src="data:image/webp;base64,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" alt=""><b>Flekkk</b></div>
+    <h1 id="vt">Калькулятор</h1>
+    <div class="topr" id="topr">
+<button id="acb" class="acb" type="button"><i></i>Войти</button>
+<div id="amenu" hidden><small id="amail"></small><button id="aout" class="ab g" type="button">Выйти</button></div>
+<div id="auth" hidden><div class="box">
+<button id="ax" type="button" aria-label="Закрыть">×</button>
+<div id="as1"><h3 id="ah">Вход</h3><p id="apx">Посылки и вещи сохранятся в облаке и будут на телефоне и компьютере.</p>
+<input id="aem" type="email" placeholder="Почта" autocomplete="email" inputmode="email">
+<input id="apw" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password" style="margin-top:10px">
+<button id="aok" class="ab" type="button">Войти</button>
+<button id="ago" class="ab g" type="button" hidden>Войти через Google</button>
+<div class="arow"><button id="asw" class="alink" type="button">Нет аккаунта? Регистрация</button><button id="afg" class="alink" type="button">Забыл пароль</button></div></div>
+<div id="as2" hidden><h3>Новый пароль</h3><p>Придумай новый пароль для входа.</p>
+<input id="anp" type="password" placeholder="Новый пароль" autocomplete="new-password">
+<button id="anok" class="ab" type="button">Сохранить пароль</button></div>
+<div id="aer"></div><div id="ainf"></div></div></div>
+</div>
+  </header>
+
+  <section class="view" data-view="calc">
+    <div class="calcg">
+      <div class="col">
+        <div class="card">
+          <h3>Вещь</h3>
+          <label class="fld full"><span>Название</span><input id="nm" class="t" type="text" autocomplete="off" placeholder="напр. Ветровка Arc"></label>
+          <div class="row2">
+            <label class="fld"><span>Цена, ¥</span><input id="cny" type="number" step="1" min="0" value="180" inputmode="decimal"></label>
+            <label class="fld"><span>Вес, г</span><input id="g" type="number" step="50" min="0" value="700" inputmode="numeric"></label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Доставка</h3>
+          <div class="row2">
+            <label class="fld"><span>Тариф, $/кг</span><input id="tar" type="number" step="0.5" min="0" value="15.5" inputmode="decimal"></label>
+            <label class="fld"><span>Объёмный вес</span><select id="vm"><option value="none">Не учитывать</option><option value="pct">Запас в %</option><option value="fact">Фактический вес</option></select></label>
+          </div>
+          <label class="fld full" id="wpr"><span>Запас веса, %</span><input id="wp" type="number" step="5" min="0" value="20" inputmode="decimal"></label>
+          <label class="fld full" id="xkr"><span>Фактический вес посылки, кг</span><input id="xk" type="number" step="0.1" min="0" placeholder="напр. 5,2" inputmode="decimal"></label>
+          <label class="fld full"><span>Actual Paid за посылку, $</span><input id="ap" type="number" step="0.01" min="0" placeholder="необязательно" inputmode="decimal"></label>
+          <p class="note" id="vmn"></p>
+        </div>
+        <div class="card">
+          <h3>Продажа</h3>
+          <div class="row2">
+            <label class="fld"><span>Площадка</span><select id="plat"><option value="0">Vinted (0%)</option><option value="12.5">Grailed (~12,5%)</option><option value="15">Vestiaire (~15%)</option><option value="c">Своя комиссия</option></select></label>
+            <label class="fld" id="feer"><span>Комиссия, %</span><input id="fee" type="number" step="0.5" min="0" value="0" inputmode="decimal"></label>
+          </div>
+          <div class="fld full"><label for="sell">Цена продажи</label><div class="pair"><input id="sell" type="number" step="5" min="0" value="300"><select id="sc" aria-label="Валюта цены продажи"><option value="PLN">зл</option><option value="EUR">€</option><option value="USD">$</option><option value="GBP">£</option></select></div></div>
+        </div>
+        <p class="editing" id="edb" hidden></p>
+        <button type="button" id="addl" class="pbtn">+ Добавить в посылку</button>
+        <p class="note" id="msg2" role="status"></p>
+      </div>
+      <div class="col">
+        <div class="key">
+          <div><small id="kn">Прибыль с вещи</small><span class="big" id="kp">—</span><br><span class="badge" id="kv">—</span></div>
+          <div class="m"><span>Иксы <b id="kx">—</b></span><br><span title="Return on Investment — возврат инвестиций">ROI <b id="kr">—</b></span><br><span>Маржа <b id="km">—</b></span></div>
+          <div class="sold"><label for="sold">Продано за</label><div><input id="sold" type="number" step="5" min="0" inputmode="decimal"><span id="soldc">зл</span></div></div>
+        </div>
+        <div class="card chainc">
+          <div class="chain">
+            <div class="st"><small>Вещь</small><b id="c1">—</b><span id="c1s"></span></div>
+            <div class="op">+</div>
+            <div class="st"><small>Доставка</small><b id="c2">—</b><span id="c2s"></span></div>
+            <div class="op">=</div>
+            <div class="st"><small>Себестоимость</small><b id="c3">—</b><span>всё вложенное</span></div>
+          </div>
+          <p class="expl" id="ex"></p>
+        </div>
+        <div class="card scale">
+          <h3>Оценка сделки</h3>
+          <p class="note" id="modeN"></p>
+          <div class="track">
+            <div style="background:#ffb3a8">Минус</div><div style="background:#ffd9a8">Плохо</div><div style="background:#fff0a8">Норм</div><div style="background:#c9efb5">Хорошо</div><div style="background:#8fe0a8">Отлично</div>
+            <i class="pin" id="pin"></i>
+          </div>
+          <div class="tg" id="tg"></div>
+        </div>
+      </div>
     </div>
   </section>
-</main>
-<section class="w promo"><div class="pr"><img src="data:image/webp;base64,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" alt="Flekkk Vinted" loading="lazy">
-<div class="pt"><b>Ресейл без воды — Flekkk Vinted</b><span>Как я вожу вещи из Китая и продаю на Vinted: цифры, разборы посылок, что заходит и что нет. Подписывайся, там всё самое полезное.</span></div>
-<div class="pb"><a class="sb s-tt" href="https://www.tiktok.com/@flekkk.vinted" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span>TikTok<small>@flekkk.vinted</small></span></a><a class="sb s-tg" href="https://t.me/flekkk_vinted" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.4c.6.4 1.4.1 1.6-.6L22.9 4.8c.2-.9-.6-1.6-1.4-1.3zM9.6 14.3l-.4 3.6-1.3-4.3 10-6.4z" fill="currentColor"/></svg><span>Telegram<small>@flekkk_vinted</small></span></a></div></div></section>
-<div class="mbar" id="mbar"><div><small id="mbn">Прибыль</small><b id="mbp">—</b><span id="mbx"></span></div><button type="button" id="mbadd">+ В список</button></div>
+
+  <section class="view batch" data-view="list" hidden>
+    <p class="vsub" id="auto"></p>
+    <div class="sum" id="sum"></div>
+    <div class="card tcard">
+      <div class="scroll"><table class="stack" id="lt"><colgroup id="cg"></colgroup><thead><tr id="lth"></tr></thead>
+        <tbody id="tb"></tbody></table></div>
+      <p class="empty" id="lempty" hidden>Посылка пустая. Посчитай вещь в «Калькуляторе» и нажми «Добавить в посылку».</p>
+    </div>
+    <div class="bar">
+      <form class="sv" id="savef">
+        <input id="pn" type="text" autocomplete="off" placeholder="Название посылки" aria-label="Название посылки">
+        <button type="submit" class="pbtn">Сохранить</button>
+      </form>
+      <div class="tl">
+        <button class="gbtn" type="button" id="copy">Копировать</button>
+        <button class="gbtn" type="button" id="colr">Выровнять</button>
+        <button class="gbtn dng" type="button" id="clear">Очистить</button>
+      </div>
+    </div>
+    <p class="note" id="msg" role="status"></p>
+  </section>
+
+  <section class="view saved" data-view="saved" hidden>
+    <div class="pl" id="pl"></div>
+    <details id="trw"><summary id="trs">Удалённые посылки</summary><div class="pl" id="trl"></div></details>
+  </section>
+
+  <section class="view" data-view="set" hidden>
+    <div class="sgrid">
+      <div class="card">
+        <h3>Валюта</h3>
+        <label class="fld full"><span>Считать в</span><select id="cur"><option value="PLN">Злотые (зл)</option><option value="EUR">Евро (€)</option><option value="USD">Доллары ($)</option><option value="GBP">Фунты (£)</option></select></label>
+        <div class="row2">
+          <label class="fld"><span>1 ¥ = зл</span><input id="rc" type="number" step="0.01" value="0.62" inputmode="decimal"></label>
+          <label class="fld"><span>1 $ = зл</span><input id="ru" type="number" step="0.01" value="4.13" inputmode="decimal"></label>
+          <label class="fld"><span>1 € = зл</span><input id="rE" type="number" step="0.01" value="4.25" inputmode="decimal"></label>
+          <label class="fld"><span>1 £ = зл</span><input id="rG" type="number" step="0.01" value="4.95" inputmode="decimal"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Расчёт</h3>
+        <label class="fld full"><span>Комиссия за оплату в Китае, %</span><input id="pf" type="number" step="0.5" min="0" value="3" inputmode="decimal"></label>
+        <div class="fld full"><span>Строгость оценки</span><div class="seg" role="group" aria-label="Строгость оценки"><button type="button" data-m="basic">Basic</button><button type="button" data-m="hard">Hard</button></div></div>
+        <input type="hidden" id="mode" value="hard">
+      </div>
+      <div class="card">
+        <h3>Данные</h3>
+        <p class="note">Перенести вещи и посылки с другого устройства или версии калькулятора.</p>
+        <button class="gbtn wide" type="button" id="xfer">Перенос данных</button>
+      </div>
+      <div class="card hint">
+        <h3>Как считается</h3>
+      
+      <p><b>Иксы = Продажа ÷ Себестоимость</b>Купил за 140, продал за 500: ×3,6. Во сколько раз выросли деньги.</p>
+      <p><b>ROI (Return on Investment — возврат инвестиций) = (Доход − Затраты) ÷ Затраты × 100%</b>360 ÷ 140 = 257%. Те же иксы в процентах: ×2 = 100%, ×3 = 200%.</p>
+      <p><b>Маржа = (Доход − Затраты) ÷ Доход × 100%</b>360 ÷ 500 = 72%. Какая часть цены продажи твоя. Помогает понять, сколько можно уступить.</p>
+      <p><b>Actual Paid</b>Сколько реально заплатил за доставку посылки в $. Калькулятор делит эту сумму между вещами списка по их весу и считает реальный тариф.</p>
+    
+      </div>
+      <div class="card promo2">
+        <img src="data:image/webp;base64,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" alt="" loading="lazy">
+        <div><b>Flekkk Vinted</b><p>Как я вожу вещи из Китая и продаю на Vinted: цифры, разборы посылок, что заходит и что нет.</p></div>
+        <div class="pb2"><a class="sb s-tt" href="https://www.tiktok.com/@flekkk.vinted" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span>TikTok<small>@flekkk.vinted</small></span></a><a class="sb s-tg" href="https://t.me/flekkk_vinted" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.4c.6.4 1.4.1 1.6-.6L22.9 4.8c.2-.9-.6-1.6-1.4-1.3zM9.6 14.3l-.4 3.6-1.3-4.3 10-6.4z" fill="currentColor"/></svg><span>Telegram<small>@flekkk_vinted</small></span></a></div>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+<div class="mbar" id="mbar"><div><small id="mbn">Прибыль</small><b id="mbp">—</b><span id="mbx"></span></div><button type="button" id="mbadd">+ В посылку</button></div>
+<nav class="tabs" aria-label="Разделы"><button type="button" class="ti" data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7.5h7M8.5 12h1M12 12h0M15.5 12h0M8.5 16h1M12 16h0M15.5 16h0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Калькулятор</span></button><button type="button" class="ti" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z M4 8.5 12 13l8-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Посылка</span><em class="nc" data-nc></em></button><button type="button" class="ti" data-v="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Мои посылки</span></button><button type="button" class="ti" data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Настройки</span></button></nav>
 <div id="xd" hidden><div class="xb"><button class="xc" type="button" id="xx" aria-label="Закрыть">×</button>
 <h3>Перенос данных</h3><p>Перенеси вещи и посылки с одного устройства или версии калькулятора на другое.</p>
 <div class="xt"><button type="button" id="xt1" class="on">1. Забрать отсюда</button><button type="button" id="xt2">2. Вставить сюда</button></div>
 <div id="xp1"><p>Скопируй код и вставь его на сайте <b>flekkk.vercel.app</b> → «Перенос данных» → «Вставить сюда».</p><textarea id="xo" readonly></textarea><button type="button" class="xa" id="xcp">Скопировать код</button></div>
 <div id="xp2" hidden><p>Вставь код, скопированный в другой версии. Посылки добавятся к твоим, текущий список заменится на перенесённый.</p><textarea id="xi" placeholder="FLEKKK:…"></textarea><button type="button" class="xa" id="xim">Перенести данные</button></div>
 <div class="xm" id="xm"></div></div></div>
-<footer class="w">Flekkk Vinted · калькулятор для ресейлеров · <a href="https://www.tiktok.com/@flekkk.vinted" target="_blank" rel="noopener">TikTok</a> · <a href="https://t.me/flekkk_vinted" target="_blank" rel="noopener">Telegram</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>// облачная синхронизация: отмечаем изменения локальных данных
@@ -399,7 +550,7 @@ const SELL=()=>v('sell')*RT($('sc').value);
 const MODES={basic:[50,100,200],hard:[150,200,250]};
 let LV=[],SEL=null,CURP=null;
 const PLAT=[['Vinted 0%','0'],['Grailed 12,5%','12.5'],['Vestiaire 15%','15']];
-const COLS=[['#',38],['Вещь',200],['Шт',44],['¥',58],['Вес, г',60],['Площадка',96],['Себест.',84],['Продажа',72],['Прибыль',86],['Оценка',100],['',28]];
+const COLS=[['#',38],['Вещь',200],['Шт',48],['¥',62],['Вес, г',70],['Площадка',100],['Себест.',88],['Продажа',76],['Прибыль',86],['Оценка',100],['',28]];
 let CW=COLS.map(c=>c[1]),CWS=false;try{const w=JSON.parse(localStorage.getItem('rpc_cols2')||'null');if(Array.isArray(w)&&w.length===CW.length){CW=w;CWS=true}}catch(e){}
 const BOX=()=>document.querySelector('.scroll').clientWidth;
 function fitName(){CW=COLS.map(c=>c[1]);const W=BOX();if(W>600)CW[1]=Math.max(100,W-CW.reduce((a,b,i)=>i===1?a:a+b,0))}
@@ -449,7 +600,7 @@ function draw(){
   $('c3').textContent=zl(c.tot);
   $('kn').textContent=$('nm').value.trim()?'Прибыль: '+$('nm').value.trim():'Прибыль с вещи';
   const em=!c.tot;$('kv').hidden=em;
-  $('mbn').textContent=$('nm').value.trim()||'Прибыль с вещи';$('mbp').textContent=em?'—':sg(r.p);$('mbx').textContent=em?'':`${xs(r.roi)} · ${L.n}`;$('mbadd').textContent=SEL!=null&&items[SEL]?'✓ Готово':'+ В список';
+  $('mbn').textContent=$('nm').value.trim()||'Прибыль с вещи';$('mbp').textContent=em?'—':sg(r.p);$('mbx').textContent=em?'':`${xs(r.roi)} · ${L.n}`;$('mbadd').textContent=SEL!=null&&items[SEL]?'✓ Готово':'+ В посылку';
   $('kp').textContent=em?'—':sg(r.p);$('kv').textContent=L.n;
   $('kx').textContent=em?'—':xs(r.roi);$('kr').textContent=em?'—':r.roi.toFixed(0)+'%';$('km').textContent=em?'—':r.mar.toFixed(0)+'%';$('tg').hidden=em;
   if(document.activeElement!==$('sold'))$('sold').value=$('sell').value;
@@ -472,17 +623,17 @@ function draw(){
   $('sum').innerHTML=items.length?S.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join(''):'';
   window._T=T;
   const on=SEL!=null&&items[SEL];$('edb').hidden=!on;if(on)$('edb').textContent=`Редактируешь вещь №${SEL+1}: изменения сразу сохраняются в списке.`;
-  $('addl').textContent=on?'✓ Готово — новая вещь':'+ Добавить в список';
+  $('addl').textContent=on?'✓ Готово — новая вещь':'+ Добавить в посылку';
   {const P=parcels.find(p=>p.id===CURP);if(P){Object.assign(P,snap());saveP()}else CURP=null;
-   $('auto').textContent=P?`Открыта «${P.name}» — все изменения сохраняются в неё автоматически.`:'';}
-  $('pl').innerHTML=parcels.length?parcels.map((p,i)=>`<div class="pc pcl${CURP===p.id?' cur':''}" data-po="${i}" role="button" tabindex="0" title="Клик — открыть, двойной клик по названию — переименовать"><b class="pn" data-pr="${i}">${esc(p.name)}</b><span class="grow">${esc(p.d)} · ${cnt(p)} шт · прибыль ≈ ${sg(prof(p))}</span><button type="button" class="x" data-pd="${i}" aria-label="Удалить посылку">✕</button></div>`).join(''):'<p class="note">Пока нет сохранённых посылок. Собери список и нажми «Сохранить посылку».</p>';
+   $('auto').textContent=P?`Открыта «${P.name}» · изменения сохраняются автоматически`:'';}
+  $('pl').innerHTML=parcels.length?parcels.map((p,i)=>`<div class="pc pcl${CURP===p.id?' cur':''}" data-po="${i}" role="button" tabindex="0" title="Клик — открыть, двойной клик по названию — переименовать"><b class="pn" data-pr="${i}">${esc(p.name)}</b><span class="grow">${esc(p.d)} · ${cnt(p)} шт · прибыль ≈ ${sg(prof(p))}</span><button type="button" class="x" data-pd="${i}" aria-label="Удалить посылку">✕</button></div>`).join(''):'<p class="note">Пока нет сохранённых посылок. Собери посылку и нажми «Сохранить».</p>';
   $('trs').textContent=`Удалённые посылки (${trash.length})`;$('trw').hidden=!trash.length;
   $('trl').innerHTML=trash.map((p,i)=>`<div class="pc"><b>${esc(p.name)}</b><span class="grow">${esc(p.d)} · ${cnt(p)} шт · прибыль ≈ ${sg(prof(p))}</span><button type="button" class="sec" data-tr="${i}">Восстановить</button><button type="button" class="x" data-tx="${i}" aria-label="Удалить навсегда">✕</button></div>`).join('');
   save();
 }
 function syncSel(){if(SEL==null||!items[SEL])return;const it=items[SEL];it.n=$('nm').value.trim()||it.n;it.c=v('cny');it.g=v('g');it.s=SELL();it.f=v('fee')}
 function openItem(i){const it=items[i];if(!it)return;SEL=i;$('fee').value=IF(it);$('plat').value=PLAT.some(o=>+o[1]===IF(it))?String(PLAT.find(o=>+o[1]===IF(it))[1]):'c';$('nm').value=it.n;$('cny').value=it.c;$('g').value=it.g;$('sell').value=Math.round(it.s/RT($('sc').value)*100)/100;draw();
-  const tgt=window.innerWidth<880?document.querySelector('.panel'):document.querySelector('.chain');tgt.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+  go('calc')}
 function blank(){$('nm').value='';$('cny').value='';$('g').value=''}
 const msg=t=>{$('msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('msg').textContent='',2500)};
 F.filter(k=>k!=='cur').forEach(k=>$(k).addEventListener('input',()=>{if(['cny','g','sell','sc'].includes(k))syncSel();draw()}));
@@ -496,7 +647,7 @@ document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.clo
 $('addl').addEventListener('click',()=>{
   if(SEL!=null){SEL=null;blank();draw();$('addl').blur();return}
   const n=$('nm').value.trim()||'Вещь '+(items.length+1);items.push({n,c:v('cny'),g:v('g'),s:SELL(),q:1,f:v('fee')});blank();draw();$('addl').blur();
-  $('msg2').textContent=`«${n}» добавлено в список`;clearTimeout(window._m2);window._m2=setTimeout(()=>$('msg2').textContent='',2500)});
+  $('msg2').textContent=`«${n}» добавлено в посылку`;clearTimeout(window._m2);window._m2=setTimeout(()=>$('msg2').textContent='',2500)});
 $('colr').addEventListener('click',()=>{fitName();cols();saveCW();msg('Колонки выровнены')});
 ['nm','cny','g','sell'].forEach(k=>$(k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addl').click()}}));
 $('mbadd').addEventListener('click',()=>$('addl').click());
@@ -508,7 +659,7 @@ $('tb').addEventListener('click',e=>{const o=e.target.closest('button[data-sel]'
 $('savef').addEventListener('submit',e=>{e.preventDefault();if(!items.length){msg('Список пуст');return}
   const name=$('pn').value.trim()||'Посылка '+(parcels.length+trash.length+1),d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
   const p={id:Date.now(),name,d:ds,...snap()};parcels.unshift(p);CURP=p.id;saveP();$('pn').value='';draw();msg(`Посылка «${name}» сохранена`)});
-function openP(k){const p=parcels[k];if(!p||CURP===p.id)return;items=JSON.parse(JSON.stringify(p.i));items.forEach(it=>{if(it.f==null)it.f=0});$('ap').value=p.ap||'';$('xk').value=p.xk||'';$('vm').value=p.vm||'none';SEL=null;CURP=p.id;blank();draw();document.querySelector('.batch').scrollIntoView({behavior:'smooth',block:'start'});msg(`Открыта посылка «${p.name}»`)}
+function openP(k){const p=parcels[k];if(!p)return;if(CURP===p.id){go('list');return}items=JSON.parse(JSON.stringify(p.i));items.forEach(it=>{if(it.f==null)it.f=0});$('ap').value=p.ap||'';$('xk').value=p.xk||'';$('vm').value=p.vm||'none';SEL=null;CURP=p.id;blank();draw();go('list');msg(`Открыта посылка «${p.name}»`)}
 $('pl').addEventListener('click',e=>{if(e.target.closest('input'))return;const d=e.target.closest('button[data-pd]');
   if(d){e.stopPropagation();const k=+d.dataset.pd,[p]=parcels.splice(k,1);trash.unshift(p);if(p.id===CURP)CURP=null;saveP();draw();msg(`«${p.name}» перенесена в удалённые`);return}
   const c=e.target.closest('[data-po]');if(!c||e.detail>1)return;clearTimeout(window._pt);const k=+c.dataset.po;window._pt=setTimeout(()=>openP(k),220)});
@@ -536,6 +687,22 @@ $('xim').onclick=async()=>{let o;try{const r=$('xi').value.trim().replace(/^FLEK
   try{if(o.rpc6)localStorage.setItem('rpc6',o.rpc6);localStorage.setItem('rpc_parcels',mg('rpc_parcels'));localStorage.setItem('rpc_trash',mg('rpc_trash'))}catch(e){return m('Не удалось сохранить в браузере')}
   m('Перенесено: посылок +'+np+'. Обновляю…');if(window.cloudPushNow)await window.cloudPushNow();setTimeout(()=>location.reload(),600)};
 })();
+// --- навигация по разделам ---
+const VT={calc:'Калькулятор',list:'Посылка',saved:'Мои посылки',set:'Настройки'};
+function go(v){if(!VT[v])v='calc';
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('vt').textContent=VT[v];document.body.className=(document.body.className.replace(/\bv-\w+/g,'')+' v-'+v).trim();
+  try{localStorage.setItem('rpc_view',v)}catch(e){}
+  if(v==='list'){if(!CWS)fitName();else fitAll();cols()}
+  window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){e.preventDefault();go(b.dataset.v)}});
+function upd(){const n=items.length;document.querySelectorAll('[data-nc]').forEach(e=>e.textContent=n?String(n):'');
+  $('lempty').hidden=n>0;$('lt').hidden=!n;$('sum').hidden=!n;$('feer').hidden=$('plat').value!=='c'}
+{const _dr=draw;draw=function(){_dr.apply(this,arguments);upd()}}
+$('plat').addEventListener('change',upd);
+upd();{let v='calc';try{v=localStorage.getItem('rpc_view')||'calc'}catch(e){}go(v)}
+
 }
 </script>
 <script>// вход и облако (Supabase)
