@@ -242,6 +242,10 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 </style>
 <style>
 /* ===== Новый интерфейс: меню и разделы ===== */
+/* размеры */
+.z{text-align:center;font-size:14px!important}
+.zo{display:block;font-size:11px;font-weight:700;color:var(--bad);margin-top:3px;white-space:nowrap;text-align:center}
+@media(max-width:600px){#lt tr{grid-template-areas:"n m m m m m m x" "q q c c g g s s" "z z z z z z z z" "p p p p t t t t" "pr pr pr pr l l l l"!important}#lt td.cz{grid-area:z;display:flex!important;flex-direction:column}#lt td.cz input{order:1}#lt td.cz .zo{order:3}#lt td.cz::after{order:2}#lt td.cz::after{content:"размер упаковки, см (Д×Ш×В)";display:block;font-size:11px;color:var(--mut);margin-top:2px}#lt td.cz .zo{text-align:left}#lt td.cz input{text-align:left}}
 .dims{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
 .dims i{font-style:normal;color:var(--mut);font-weight:700}
 .dims input{width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:600;text-align:center}
@@ -403,6 +407,7 @@ body{padding:0}
             <label class="fld"><span>Цена, ¥</span><input id="cny" type="number" step="1" min="0" value="180" inputmode="decimal"></label>
             <label class="fld"><span>Вес, г</span><input id="g" type="number" step="50" min="0" value="700" inputmode="numeric"></label>
           </div>
+          <div class="fld full" id="dmr"><span>Размер упаковки, см (Д × Ш × В) — необязательно</span><div class="dims"><input id="dl" type="number" min="0" step="1" placeholder="Д" inputmode="decimal" aria-label="Длина, см"><i>×</i><input id="dw" type="number" min="0" step="1" placeholder="Ш" inputmode="decimal" aria-label="Ширина, см"><i>×</i><input id="dh" type="number" min="0" step="1" placeholder="В" inputmode="decimal" aria-label="Высота, см"></div><small class="dmn" id="dmn"></small></div>
         </div>
         <div class="card">
           <h3>Доставка</h3>
@@ -411,7 +416,6 @@ body{padding:0}
             <label class="fld"><span>Объёмный вес</span><select id="vm"><option value="none">Не учитывать</option><option value="pct">Запас в %</option><option value="fact">Фактический вес</option><option value="dim">По размерам</option></select></label>
           </div>
           <label class="fld full" id="wpr"><span>Запас веса, %</span><input id="wp" type="number" step="5" min="0" value="20" inputmode="decimal"></label>
-          <div class="fld full" id="dmr"><span>Размер упаковки вещи, см (Д × Ш × В)</span><div class="dims"><input id="dl" type="number" min="0" step="1" placeholder="Д" inputmode="decimal" aria-label="Длина, см"><i>×</i><input id="dw" type="number" min="0" step="1" placeholder="Ш" inputmode="decimal" aria-label="Ширина, см"><i>×</i><input id="dh" type="number" min="0" step="1" placeholder="В" inputmode="decimal" aria-label="Высота, см"></div><small class="dmn" id="dmn"></small></div>
           <label class="fld full" id="xkr"><span>Фактический вес посылки, кг</span><input id="xk" type="number" step="0.1" min="0" placeholder="напр. 5,2" inputmode="decimal"></label>
           <label class="fld full"><span>Actual Paid за посылку, $</span><input id="ap" type="number" step="0.01" min="0" placeholder="необязательно" inputmode="decimal"></label>
           <p class="note" id="vmn"></p>
@@ -565,7 +569,7 @@ const SELL=()=>v('sell')*RT($('sc').value);
 const MODES={basic:[50,100,200],hard:[150,200,250]};
 let LV=[],SEL=null,CURP=null;
 const PLAT=[['Vinted 0%','0'],['Grailed 12,5%','12.5'],['Vestiaire 15%','15']];
-const COLS=[['#',38],['Вещь',200],['Шт',48],['¥',62],['Вес, г',70],['Площадка',100],['Себест.',88],['Продажа',76],['Прибыль',86],['Оценка',100],['',28]];
+const COLS=[['#',38],['Вещь',200],['Шт',48],['¥',62],['Вес, г',70],['Размер, см',104],['Площадка',100],['Себест.',88],['Продажа',76],['Прибыль',86],['Оценка',100],['',28]];
 let CW=COLS.map(c=>c[1]),CWS=false;try{const w=JSON.parse(localStorage.getItem('rpc_cols2')||'null');if(Array.isArray(w)&&w.length===CW.length){CW=w;CWS=true}}catch(e){}
 const BOX=()=>document.querySelector('.scroll').clientWidth;
 function fitName(){CW=COLS.map(c=>c[1]);const W=BOX();if(W>600)CW[1]=Math.max(100,W-CW.reduce((a,b,i)=>i===1?a:a+b,0))}
@@ -596,9 +600,17 @@ const AP=()=>v('ap')>0&&TG()>0;
 const DV=()=>v('dv')||5000;
 const DC=()=>[v('dl'),v('dw'),v('dh')];
 const VOL=d=>d&&d[0]>0&&d[1]>0&&d[2]>0?d[0]*d[1]*d[2]/DV():0;
-const CKG=(g,d)=>VM()==='dim'?Math.max(g/1000,VOL(d)):g/1000*FK();
+const OV1=(g,d)=>Math.max(0,VOL(d)-g/1000);
+const OVT=()=>items.reduce((a,it)=>a+OV1(it.g,it.d)*(it.q||1),0);
+const FD=()=>VM()==='fact'&&v('xk')>0&&TG()>0?v('xk')-TG()/1000:null;
+const CKG=(g,d)=>{const b=g/1000,m=VM();
+  if(m==='dim')return b+OV1(g,d);
+  const D=FD();if(D!=null){const ov=OVT(),o=OV1(g,d);if(D>0&&ov>0)return ov>=D?b+o*D/ov:b+o+b*(D-ov)/(TG()/1000);return b*v('xk')*1000/TG()}
+  if(m==='pct'&&!AP())return b*(1+v('wp')/100);
+  return b};
+const EXV=(g,d)=>{const o=OV1(g,d);if(!o)return 0;const D=FD();if(D!=null){if(D<=0)return 0;const ov=OVT();return ov>=D?o*D/ov:o}return o};
 const TCK=()=>items.reduce((a,it)=>a+CKG(it.g,it.d)*(it.q||1),0);
-const TAR=()=>AP()?v('ap')/(TCK()||TG()/1000):v('tar');
+const TAR=()=>AP()?v('ap')/(TCK()||1):v('tar');
 const FK=()=>{if(AP())return 1;if(VM()==='pct')return 1+v('wp')/100;if(VM()==='fact'){const t=TG();return t&&v('xk')>0?v('xk')*1000/t:1}return 1};
 function cost(cny,g,d){const it=cny*v('rc')*(1+v('pf')/100),kg=CKG(g,d),usd=kg*TAR(),sh=usd*v('ru');return{it,kg,usd,sh,tot:it+sh}}
 function res(tot,price,fee=v('fee')){const p=price*(1-fee/100)-tot;return{p,roi:tot?p/tot*100:0,mar:price?p/price*100:0}}
@@ -615,7 +627,7 @@ function draw(){
   setLV();
   const c=cost(v('cny'),v('g'),DC()),r=res(c.tot,SELL()),L=lvl(r.roi);
   $('c1').textContent=zl(c.it);$('c1s').textContent=`${v('cny')} ¥ × ${v('rc')} + ${v('pf')}% оплата`;
-  const vo=VOL(DC()),tag=VM()==='dim'&&vo>v('g')/1000?` (по объёму, реальный ${kgf(v('g')/1000)})`:AP()?' (тариф по Actual Paid)':FK()!==1&&VM()!=='dim'?` (${FK()>1?'+':''}${((FK()-1)*100).toFixed(0)}% ${VM()==='pct'?'запас':'по факту'})`:'';
+  const ex0=c.kg-v('g')/1000,tag=(ex0>0.005?` (+${kgf(ex0)} ${VM()==='dim'?'по объёму':VM()==='fact'?(OV1(v('g'),DC())?'по размеру':'по факту'):'запас'})`:'')+(AP()?' · тариф по Actual Paid':'');
   $('c2').textContent=zl(c.sh);$('c2s').textContent=`${kgf(c.kg)} × $${TAR().toFixed(2)}${tag} = $${c.usd.toFixed(2)}`;
   $('c3').textContent=zl(c.tot);
   $('kn').textContent=$('nm').value.trim()?'Прибыль: '+$('nm').value.trim():'Прибыль с вещи';
@@ -631,17 +643,18 @@ function draw(){
   $('tg').innerHTML=LV.slice(1).map(l=>{const p=need(c.tot,l.min);return `<div class="t${L.n===l.n?' cur':''}"><h4>${l.n}</h4><b>от ${zl(Math.ceil(p/K())*K())}</b><span>${xs(l.min)} · ROI от ${l.min}% · +${zl(p*(1-v('fee')/100)-c.tot)}</span></div>`}).join('');
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===$('mode').value));
   $('modeN').textContent=($('mode').value==='hard'?'Hard — строгая оценка. ':'Basic — мягкая оценка. ')+`Меньше ${xs(t[0])} — плохо, ${xs(t[0])}–${xs(t[1]).slice(1)} — норм, ${xs(t[1])}–${xs(t[2]).slice(1)} — хорошо, от ${xs(t[2])} — отлично.`;
-  $('wpr').hidden=VM()!=='pct'||AP();$('dmr').hidden=VM()!=='dim';
-  {const d=DC(),vo=VOL(d),g=v('g')/1000;$('dmn').innerHTML=VM()!=='dim'?'':vo?`Объёмный вес <b>${kgf(vo)}</b> · реальный ${kgf(g)} → в расчёт идёт <b>${kgf(Math.max(vo,g))}</b>`:'Впиши размеры — посчитаю объёмный вес этой вещи.'}$('xkr').hidden=VM()!=='fact'||AP();
+  $('wpr').hidden=VM()!=='pct'||AP();
+  {const d=DC(),vo=VOL(d),g=v('g')/1000;$('dmn').innerHTML=!vo?'':vo>g?`Объёмный вес <b>${kgf(vo)}</b> при реальном ${kgf(g)} → перевес <b>+${kgf(vo-g)}</b> ≈ <b>${zl((vo-g)*TAR()*v('ru'))}</b> доставки`:`Объёмный вес ${kgf(vo)} — меньше реального, переплаты нет`}$('xkr').hidden=VM()!=='fact';
   $('vmn').textContent=AP()?`Actual Paid: $${v('ap')} на ${kgf(TG()/1000)} вещей → реальный тариф $${TAR().toFixed(2)}/кг. Объёмный вес уже внутри этой суммы.`:VM()==='pct'?'Доставка каждой вещи считается дороже на этот процент.':VM()==='fact'?'Впиши вес, который насчитал курьер. Разница в % добавится к доставке каждой вещи.':'Если знаешь, сколько реально заплатил за доставку, впиши Actual Paid: тариф посчитается точно.';
   let T={c:0,s:0,p:0,g:0,n:0,fee:0};
-  $('tb').innerHTML=items.length?'':`<tr><td colspan="11" data-l="" style="text-align:center;color:var(--mut);padding:22px">Список пуст — заполни вещь слева и нажми «Добавить в список» или Enter.</td></tr>`;
+  $('tb').innerHTML=items.length?'':`<tr><td colspan="12" data-l="" style="text-align:center;color:var(--mut);padding:22px">Список пуст — заполни вещь слева и нажми «Добавить в список» или Enter.</td></tr>`;
   if(items.length)$('tb').innerHTML=items.map((it,i)=>{const q=it.q||1,cc=cost(it.c,it.g,it.d),rr=res(cc.tot,it.s,IF(it)),l=lvl(rr.roi);T.c+=cc.tot*q;T.s+=it.s*q;T.fee+=it.s*q*IF(it)/100;T.p+=rr.p*q;T.g+=it.g*q;T.n+=q;
-    return `<tr${SEL===i?' class="sel"':''}><td class="cn"><button type="button" class="nb" data-sel="${i}" aria-label="Открыть вещь ${i+1} в панели">${i+1}</button></td><td class="cnm"><input class="nmi" type="text" autocomplete="off" value="${esc(it.n)}" data-f="n" data-i="${i}" aria-label="Название"><button type="button" class="opn" data-sel="${i}" aria-label="Открыть в панели">↗</button></td><td class="cq"><input class="q" type="number" min="1" step="1" value="${q}" data-f="q" data-i="${i}" aria-label="Количество"></td><td class="cc"><input class="q w" type="number" min="0" step="1" value="${it.c}" data-f="c" data-i="${i}" aria-label="Цена, ¥"></td><td class="cg"><input class="q w" type="number" min="0" step="50" value="${it.g}" data-f="g" data-i="${i}" aria-label="Вес, г"></td><td class="cp"><select class="ps" data-f="f" data-i="${i}" aria-label="Площадка">${PLAT.map(o=>`<option value="${o[1]}"${+o[1]===IF(it)?' selected':''}>${o[0]}</option>`).join('')}${PLAT.some(o=>+o[1]===IF(it))?'':`<option value="${IF(it)}" selected>Своя ${IF(it)}%</option>`}</select></td><td class="ct">${zl(cc.tot*q)}</td><td class="cs"><input class="q w" type="number" min="0" step="5" value="${Math.round(it.s/K()*100)/100}" data-f="s" data-i="${i}" aria-label="Продажа за штуку"></td><td class="cpr ${rr.p>=0?'pos':'neg'}">${sg(rr.p*q)}</td><td class="cl"><span class="lv" style="background:${l.c}">${l.n} · ${xs(rr.roi)}</span></td><td class="cx"><button class="x" data-i="${i}" aria-label="Удалить">✕</button></td></tr>`}).join('');
+    return `<tr${SEL===i?' class="sel"':''}><td class="cn"><button type="button" class="nb" data-sel="${i}" aria-label="Открыть вещь ${i+1} в панели">${i+1}</button></td><td class="cnm"><input class="nmi" type="text" autocomplete="off" value="${esc(it.n)}" data-f="n" data-i="${i}" aria-label="Название"><button type="button" class="opn" data-sel="${i}" aria-label="Открыть в панели">↗</button></td><td class="cq"><input class="q" type="number" min="1" step="1" value="${q}" data-f="q" data-i="${i}" aria-label="Количество"></td><td class="cc"><input class="q w" type="number" min="0" step="1" value="${it.c}" data-f="c" data-i="${i}" aria-label="Цена, ¥"></td><td class="cg"><input class="q w" type="number" min="0" step="50" value="${it.g}" data-f="g" data-i="${i}" aria-label="Вес, г"></td><td class="cz"><input class="q z" type="text" inputmode="decimal" autocomplete="off" value="${it.d?it.d.join('×'):''}" placeholder="Д×Ш×В" data-f="d" data-i="${i}" aria-label="Размер, см">${(()=>{const e=EXV(it.g,it.d);return e>0.005?`<small class="zo">+${kgf(e*q)} · ${zl(e*q*TAR()*v('ru'))}</small>`:''})()}</td><td class="cp"><select class="ps" data-f="f" data-i="${i}" aria-label="Площадка">${PLAT.map(o=>`<option value="${o[1]}"${+o[1]===IF(it)?' selected':''}>${o[0]}</option>`).join('')}${PLAT.some(o=>+o[1]===IF(it))?'':`<option value="${IF(it)}" selected>Своя ${IF(it)}%</option>`}</select></td><td class="ct">${zl(cc.tot*q)}</td><td class="cs"><input class="q w" type="number" min="0" step="5" value="${Math.round(it.s/K()*100)/100}" data-f="s" data-i="${i}" aria-label="Продажа за штуку"></td><td class="cpr ${rr.p>=0?'pos':'neg'}">${sg(rr.p*q)}</td><td class="cl"><span class="lv" style="background:${l.c}">${l.n} · ${xs(rr.roi)}</span></td><td class="cx"><button class="x" data-i="${i}" aria-label="Удалить">✕</button></td></tr>`}).join('');
   const S=[['Вещей',T.n+' шт'],['Вложено',zl(T.c)],['Выручка',zl(T.s)],['Прибыль',sg(T.p)],['Иксы',T.c?'×'+((T.s-T.fee)/T.c).toFixed(1).replace('.',','):'—'],['Средняя прибыль с вещи',T.n?sg(T.p/T.n):'—'],['Общий вес',kgf(T.g/1000)]];
   if(AP())S.push(['Actual Paid',`$${v('ap')} ≈ ${zl(v('ap')*v('ru'))}`],['Реальный тариф',`$${TAR().toFixed(2)} за кг`]);
-  if(VM()==='dim'&&T.g){const ck=TCK(),d=ck-T.g/1000;S.push(['Вес к оплате (с объёмом)',kgf(ck)],['Перевес по объёму',`${d>0?'+':''}${kgf(d)}${T.g?` (${d>0?'+':''}${(d/(T.g/1000)*100).toFixed(0)}%)`:''}`]);if(!AP()&&d>0)S.push(['Доплата за объём',zl(d*v('tar')*v('ru'))])}
-  else if(VM()==='fact'&&v('xk')>0&&T.g){const d=v('xk')-T.g/1000,pc=d/(T.g/1000)*100;S.push(['Фактический вес',kgf(v('xk'))],['Разница',`${d>=0?'+':''}${kgf(d)} (${pc>=0?'+':''}${pc.toFixed(0)}%)`],[d>=0?'Доплата за доставку':'Экономия на доставке',zl(Math.abs(d)*v('tar')*v('ru'))])}
+  if(VM()==='dim'&&T.g){const ck=TCK(),d=ck-T.g/1000;S.push(['Вес к оплате (с объёмом)',kgf(ck)],['Перевес по объёму',`${d>0?'+':''}${kgf(d)}${T.g?` (${d>0?'+':''}${(d/(T.g/1000)*100).toFixed(0)}%)`:''}`]);if(d>0)S.push(['Доплата за объём',zl(d*TAR()*v('ru'))])}
+  else if(VM()==='fact'&&v('xk')>0&&T.g){const d=v('xk')-T.g/1000,pc=d/(T.g/1000)*100;S.push(['Фактический вес',kgf(v('xk'))],['Разница',`${d>=0?'+':''}${kgf(d)} (${pc>=0?'+':''}${pc.toFixed(0)}%)`],[d>=0?'Доплата за доставку':'Экономия на доставке',zl(Math.abs(d)*TAR()*v('ru'))]);{const ov=OVT();if(ov>0&&d>0)S.push(['Перевес по размерам вещей',`${kgf(ov)} · учтено ${kgf(Math.min(ov,d))} из ${kgf(d)}`])}}
+  if(VM()!=='dim'&&VM()!=='fact'&&OVT()>0)S.push(['Перевес по размерам вещей',`+${kgf(OVT())} ≈ ${zl(OVT()*TAR()*v('ru'))}`]);
   $('sum').innerHTML=items.length?S.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join(''):'';
   window._T=T;
   const on=SEL!=null&&items[SEL];$('edb').hidden=!on;if(on)$('edb').textContent=`Редактируешь вещь №${SEL+1}: изменения сразу сохраняются в списке.`;
@@ -675,6 +688,7 @@ $('colr').addEventListener('click',()=>{fitName();cols();saveCW();msg('Коло�
 $('mbadd').addEventListener('click',()=>$('addl').click());
 $('clear').addEventListener('click',()=>{CURP=null;items=[];SEL=null;draw();msg('Список очищен')});
 $('tb').addEventListener('change',e=>{const t=e.target,f=t.dataset.f,i=t.dataset.i;if(!f||i==null)return;const it=items[+i],val=parseFloat(t.value)||0;
+  if(f==='d'){const a=(t.value.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(',','.'))).filter(x=>x>0);if(a.length===3)it.d=a;else delete it.d;if(SEL===+i)['dl','dw','dh'].forEach((k,j)=>$(k).value=it.d?it.d[j]:'');draw();return}
   if(f==='n'){it.n=t.value.trim()||it.n;if(SEL===+i)$('nm').value=it.n}else if(f==='q')it.q=Math.max(1,Math.round(val));else if(f==='f'){it.f=val;if(SEL===+i){$('fee').value=val;$('plat').value=PLAT.some(o=>+o[1]===val)?String(val):'c'}}else if(f==='s')it.s=val*K();else it[f]=Math.max(0,val);
   if(SEL===+i){$('cny').value=it.c;$('g').value=it.g;$('sell').value=Math.round(it.s/RT($('sc').value)*100)/100}draw()});
 $('tb').addEventListener('click',e=>{const o=e.target.closest('button[data-sel]');if(o){openItem(+o.dataset.sel);return}const b=e.target.closest('button[data-i]');if(!b)return;const k=+b.dataset.i;items.splice(k,1);if(SEL===k){SEL=null;blank()}else if(SEL>k)SEL--;draw()});
