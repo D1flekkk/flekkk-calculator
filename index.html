@@ -36,7 +36,7 @@ header.w{position:relative}
 #amenu{position:absolute;top:62px;right:20px;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #0002;padding:12px;min-width:220px}
 #amenu small{display:block;color:var(--mut);margin-bottom:10px;word-break:break-all}
 #amenu button{width:100%}
-#auth{position:fixed;inset:0;z-index:100;background:#10141880;display:grid;place-items:center;padding:16px}
+#auth{position:fixed;inset:0;z-index:300;background:#10141880;display:grid;place-items:center;padding:16px}
 #auth .box{background:var(--card);border-radius:20px;padding:24px;width:min(400px,100%);position:relative;box-shadow:0 20px 60px #0004}
 #auth h3{font-size:22px;font-weight:800;margin:0 0 6px}
 #auth p{color:var(--mut);margin:0 0 16px;font-size:14px}
@@ -280,6 +280,16 @@ summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mut);min-heigh
 .mini{min-height:38px;padding:0 12px;font-size:14px;font-weight:600;background:transparent;color:var(--ink);border:1px solid var(--line)}
 .mini:hover{background:var(--card)}
 .mini.dng{color:var(--bad)}
+#xd{position:fixed;inset:0;z-index:300;background:#10141880;display:grid;place-items:center;padding:16px}
+#xd .xb{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;width:min(480px,100%);position:relative;box-shadow:0 20px 60px #0004;max-height:90vh;overflow:auto}
+#xd h3{font-size:21px;font-weight:800;margin:0 0 6px}#xd p{color:var(--mut);font-size:14px;margin:0 0 12px}
+#xd textarea{width:100%;box-sizing:border-box;height:110px;font:12px/1.4 ui-monospace,monospace;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical;word-break:break-all}
+#xd .xt{display:flex;gap:6px;margin-bottom:14px}#xd .xt button{flex:1;min-height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+#xd .xt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#xd .xa{width:100%;margin-top:10px;min-height:46px;border:0;border-radius:12px;background:var(--y);color:#101418;font-weight:800;font-size:15px;cursor:pointer}
+#xd .xc{position:absolute;top:10px;right:14px;border:0;background:none;font-size:24px;color:var(--mut);cursor:pointer}
+#xd .xm{font-size:13px;margin-top:8px;min-height:18px}
+
 .sv{display:flex;gap:6px;flex-wrap:wrap}
 .sv input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);width:180px}
 button.x{background:transparent;color:var(--mut);padding:0 8px;min-height:36px}
@@ -320,6 +330,7 @@ th{font-size:13px;color:var(--mut);font-weight:700}
           <button class="mini" type="button" id="copy" title="Скопировать итог списка">Копировать</button>
           <button class="mini" type="button" id="colr" title="Выровнять ширину колонок">Выровнять</button>
           <button class="mini dng" type="button" id="clear" title="Очистить список">Очистить</button>
+          <button class="mini" type="button" id="xfer" title="Перенести вещи и посылки на другое устройство или сайт">Перенос данных</button>
         </div>
         <form class="sv" id="savef">
           <input id="pn" type="text" autocomplete="off" placeholder="Название посылки" aria-label="Название посылки">
@@ -353,6 +364,12 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 <div class="pt"><b>Ресейл без воды — Flekkk Vinted</b><span>Как я вожу вещи из Китая и продаю на Vinted: цифры, разборы посылок, что заходит и что нет. Подписывайся, там всё самое полезное.</span></div>
 <div class="pb"><a class="sb s-tt" href="https://www.tiktok.com/@flekkk.vinted" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span>TikTok<small>@flekkk.vinted</small></span></a><a class="sb s-tg" href="https://t.me/flekkk_vinted" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.4c.6.4 1.4.1 1.6-.6L22.9 4.8c.2-.9-.6-1.6-1.4-1.3zM9.6 14.3l-.4 3.6-1.3-4.3 10-6.4z" fill="currentColor"/></svg><span>Telegram<small>@flekkk_vinted</small></span></a></div></div></section>
 <div class="mbar" id="mbar"><div><small id="mbn">Прибыль</small><b id="mbp">—</b><span id="mbx"></span></div><button type="button" id="mbadd">+ В список</button></div>
+<div id="xd" hidden><div class="xb"><button class="xc" type="button" id="xx" aria-label="Закрыть">×</button>
+<h3>Перенос данных</h3><p>Перенеси вещи и посылки с одного устройства или версии калькулятора на другое.</p>
+<div class="xt"><button type="button" id="xt1" class="on">1. Забрать отсюда</button><button type="button" id="xt2">2. Вставить сюда</button></div>
+<div id="xp1"><p>Скопируй код и вставь его на сайте <b>flekkk.vercel.app</b> → «Перенос данных» → «Вставить сюда».</p><textarea id="xo" readonly></textarea><button type="button" class="xa" id="xcp">Скопировать код</button></div>
+<div id="xp2" hidden><p>Вставь код, скопированный в другой версии. Посылки добавятся к твоим, текущий список заменится на перенесённый.</p><textarea id="xi" placeholder="FLEKKK:…"></textarea><button type="button" class="xa" id="xim">Перенести данные</button></div>
+<div class="xm" id="xm"></div></div></div>
 <footer class="w">Flekkk Vinted · калькулятор для ресейлеров · <a href="https://www.tiktok.com/@flekkk.vinted" target="_blank" rel="noopener">TikTok</a> · <a href="https://t.me/flekkk_vinted" target="_blank" rel="noopener">Telegram</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -505,6 +522,20 @@ $('copy').addEventListener('click',async()=>{const T=window._T||{c:0,s:0,p:0,n:0
   const txt=((parcels.find(p=>p.id===CURP)||{}).name?parcels.find(p=>p.id===CURP).name+'\n':'')+items.map((it,k)=>{const q=it.q||1,cc=cost(it.c,it.g),rr=res(cc.tot,it.s,IF(it));return `${k+1}. ${it.n} ×${q}: ${it.c}¥, ${it.g}г → себест. ${zl(cc.tot*q)}, продажа ${zl(it.s*q)}, прибыль ${sg(rr.p*q)} (${lvl(rr.roi).n})`}).join('\n')+`\nИТОГО: ${T.n} шт, вложено ${zl(T.c)}, выручка ${zl(T.s)}, прибыль ${sg(T.p)}`;
   try{await navigator.clipboard.writeText(txt);msg('Скопировано')}catch(e){msg('Не удалось скопировать')}});
 if(!CWS)fitName();else fitAll();cols();draw();
+(function(){const K=['rpc6','rpc_parcels','rpc_trash'],d=$('xd'),m=t=>$('xm').textContent=t;
+const enc=()=>{const o={};K.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o[k]=v}catch(e){}});return 'FLEKKK:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
+const tab=n=>{$('xp1').hidden=n!==1;$('xp2').hidden=n!==2;$('xt1').classList.toggle('on',n===1);$('xt2').classList.toggle('on',n===2);m('')};
+$('xfer').onclick=()=>{$('xo').value=enc();$('xi').value='';tab(1);d.hidden=false};
+$('xx').onclick=()=>d.hidden=true;d.addEventListener('click',e=>{if(e.target===d)d.hidden=true});
+$('xt1').onclick=()=>tab(1);$('xt2').onclick=()=>tab(2);
+$('xcp').onclick=async()=>{const t=$('xo');try{await navigator.clipboard.writeText(t.value);m('Код скопирован ✓')}catch(e){t.focus();t.select();try{document.execCommand('copy');m('Код скопирован ✓')}catch(_){m('Выдели код и скопируй вручную')}}};
+$('xim').onclick=async()=>{let o;try{const r=$('xi').value.trim().replace(/^FLEKKK:/,'');o=JSON.parse(decodeURIComponent(escape(atob(r.replace(/\s/g,'')))))}catch(e){return m('Код не распознан — скопируй его целиком')}
+  const ar=v=>{try{return JSON.parse(v||'[]')}catch(e){return[]}};
+  const mg=k=>{const c=ar(localStorage.getItem(k)),have=new Set(c.map(p=>p.id));return JSON.stringify(c.concat(ar(o[k]).filter(p=>p&&!have.has(p.id))))};
+  const np=JSON.parse(mg('rpc_parcels')).length-parcels.length;
+  try{if(o.rpc6)localStorage.setItem('rpc6',o.rpc6);localStorage.setItem('rpc_parcels',mg('rpc_parcels'));localStorage.setItem('rpc_trash',mg('rpc_trash'))}catch(e){return m('Не удалось сохранить в браузере')}
+  m('Перенесено: посылок +'+np+'. Обновляю…');if(window.cloudPushNow)await window.cloudPushNow();setTimeout(()=>location.reload(),600)};
+})();
 }
 </script>
 <script>// вход и облако (Supabase)
@@ -524,6 +555,7 @@ if(!CWS)fitName();else fitAll();cols();draw();
     const {error}=await sb.from('user_data').upsert({user_id:USER.id,data:snap(),updated_at:new Date(+localStorage.getItem('rpc_ts')||Date.now()).toISOString()});
     st(error?'err':'ok');if(error)console.warn(error);
   }
+  window.cloudPushNow=async()=>{clearTimeout(T);if(USER)await push()};
   window.cloudDirty=()=>{if(!USER)return;st('wait');clearTimeout(T);T=setTimeout(push,700)};
   function apply(d){window.__applying=true;KEYS.forEach(k=>{if(d[k]!=null)raw(k,d[k]);else localStorage.removeItem(k)});window.__applying=false}
   function ids(s){try{return JSON.parse(s||'[]')}catch(e){return[]}}
