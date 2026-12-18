@@ -252,6 +252,7 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 .dims input:focus{border-color:var(--ink);outline:none}
 .dmn{font-size:13px;color:var(--mut)}.dmn:empty{display:none}.dmn b{color:var(--ink)}
 .snew{min-height:44px;font-size:15px}
+.tp{grid-template-columns:minmax(0,1fr) 66px}.tp select{padding:8px 6px}
 .sv1{margin-bottom:14px}
 @media(max-width:880px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tl .newp{grid-column:1/-1;background:var(--y);color:#101418;border-color:var(--y)}}
 
@@ -412,7 +413,7 @@ body{padding:0}
         <div class="card">
           <h3>Доставка</h3>
           <div class="row2">
-            <label class="fld"><span>Тариф, $/кг</span><input id="tar" type="number" step="0.5" min="0" value="15.5" inputmode="decimal"></label>
+            <div class="fld"><label for="tar">Тариф за кг</label><div class="pair tp"><input id="tar" type="number" step="0.5" min="0" value="15.5" inputmode="decimal"><select id="tc" aria-label="Валюта тарифа"><option value="USD">$</option><option value="PLN">зл</option><option value="EUR">€</option><option value="CNY">¥</option><option value="GBP">£</option></select></div></div>
             <label class="fld"><span>Объёмный вес</span><select id="vm"><option value="none">Не учитывать</option><option value="pct">Запас в %</option><option value="fact">Фактический вес</option><option value="dim">По размерам</option></select></label>
           </div>
           <label class="fld full" id="wpr"><span>Запас веса, %</span><input id="wp" type="number" step="5" min="0" value="20" inputmode="decimal"></label>
@@ -561,7 +562,7 @@ body{padding:0}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
 const $=id=>document.getElementById(id);
-const F=['cur','sc','mode','cny','pf','g','tar','vm','wp','xk','ap','plat','fee','sell','rc','ru','rE','rG','dl','dw','dh','dv'];
+const F=['cur','sc','mode','cny','pf','g','tar','vm','wp','xk','ap','plat','fee','sell','rc','ru','rE','rG','dl','dw','dh','dv','tc'];
 const v=k=>parseFloat($(k).value)||0;
 const CUR={PLN:['зл',()=>1],EUR:['€',()=>v('rE')],USD:['$',()=>v('ru')],GBP:['£',()=>v('rG')]};
 const K=()=>CUR[$('cur').value][1]()||1,SYM=()=>CUR[$('cur').value][0],RT=c=>CUR[c][1]()||1;
@@ -613,7 +614,9 @@ const CKG=(g,d)=>{const b=g/1000,m=VM();
   return b};
 const EXV=(g,d)=>{const D=FD();if(D!=null)return D>0&&HASD()?Math.max(0,CKG(g,d)-g/1000):0;return OV1(g,d)};
 const TCK=()=>items.reduce((a,it)=>a+CKG(it.g,it.d)*(it.q||1),0);
-const TAR=()=>AP()?v('ap')/(TCK()||1):v('tar');
+const TRT=()=>{const c=$('tc').value;return c==='CNY'?v('rc'):RT(c)};
+const TF=n=>{const c=$('tc').value,y={USD:'$',PLN:' зл',EUR:'€',CNY:'¥',GBP:'£'}[c]||'$',t=n.toFixed(2);return c==='PLN'?t+y:y+t};
+const TAR=()=>AP()?v('ap')/(TCK()||1):v('tar')*TRT()/(v('ru')||1);
 const FK=()=>{if(AP())return 1;if(VM()==='pct')return 1+v('wp')/100;if(VM()==='fact'){const t=TG();return t&&v('xk')>0?v('xk')*1000/t:1}return 1};
 function cost(cny,g,d){const it=cny*v('rc')*(1+v('pf')/100),kg=CKG(g,d),usd=kg*TAR(),sh=usd*v('ru');return{it,kg,usd,sh,tot:it+sh}}
 function res(tot,price,fee=v('fee')){const p=price*(1-fee/100)-tot;return{p,roi:tot?p/tot*100:0,mar:price?p/price*100:0}}
@@ -631,7 +634,7 @@ function draw(){
   const c=cost(v('cny'),v('g'),DC()),r=res(c.tot,SELL()),L=lvl(r.roi);
   $('c1').textContent=zl(c.it);$('c1s').textContent=`${v('cny')} ¥ × ${v('rc')} + ${v('pf')}% оплата`;
   const ex0=c.kg-v('g')/1000,tag=(ex0>0.005?` (+${kgf(ex0)} ${VM()==='dim'?'по объёму':VM()==='fact'?(OV1(v('g'),DC())?'по размеру':'по факту'):'запас'})`:'')+(AP()?' · тариф по Actual Paid':'');
-  $('c2').textContent=zl(c.sh);$('c2s').textContent=`${kgf(c.kg)} × $${TAR().toFixed(2)}${tag} = $${c.usd.toFixed(2)}`;
+  $('c2').textContent=zl(c.sh);$('c2s').textContent=AP()?`${kgf(c.kg)} × $${TAR().toFixed(2)}${tag} = $${c.usd.toFixed(2)}`:`${kgf(c.kg)} × ${TF(v('tar'))}${tag} = ${TF(c.kg*v('tar'))}`;
   $('c3').textContent=zl(c.tot);
   $('kn').textContent=$('nm').value.trim()?'Прибыль: '+$('nm').value.trim():'Прибыль с вещи';
   const em=!c.tot;$('kv').hidden=em;
