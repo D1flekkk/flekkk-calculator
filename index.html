@@ -508,7 +508,6 @@ body{padding:0}
         <label class="fld full"><span>Комиссия за оплату в Китае, %</span><input id="pf" type="number" step="0.5" min="0" value="3" inputmode="decimal"></label>
         <label class="fld full"><span>Коэффициент упаковки (для прогноза)</span><input id="kpk" type="number" step="0.01" min="0.05" max="1" value="0.17" inputmode="decimal"></label>
         <p class="note" id="kpn"></p>
-        <button class="gbtn wide" type="button" id="kpb" hidden>Взять из моих посылок</button>
         <label class="fld full"><span>Делитель объёмного веса</span><input id="dv" type="number" min="1000" step="1000" value="5000" inputmode="numeric"></label>
         <p class="note">Объёмный вес = Д × Ш × В ÷ делитель. Обычно 5000, у некоторых линий доставки 6000 — смотри условия своей.</p>
         <div class="fld full"><span>Строгость оценки</span><div class="seg" role="group" aria-label="Строгость оценки"><button type="button" data-m="basic">Basic</button><button type="button" data-m="hard">Hard</button></div></div>
@@ -743,8 +742,7 @@ $('xim').onclick=async()=>{let o;try{const r=$('xi').value.trim().replace(/^FLEK
   m('Перенесено: посылок +'+np+'. Обновляю…');if(window.cloudPushNow)await window.cloudPushNow();setTimeout(()=>location.reload(),600)};
 })();
 // --- коэффициент упаковки ---
-function kpUI(){const r=learnK();$('kpn').textContent=r?`По твоим посылкам: ${r.k.toFixed(2).replace('.',',')} (${r.n} ${r.n===1?'посылка':r.n<5?'посылки':'посылок'}). Чем больше посылок с размерами вещей и фактическим весом — тем точнее.`:'Коробка ≈ сумма объёмов вещей × коэффициент. Сохрани посылку с размерами вещей и фактическим весом — коэффициент посчитается сам.';$('kpb').hidden=!r||Math.abs(r.k-v('kpk'))<0.005}
-$('kpb').addEventListener('click',()=>{const r=learnK();if(r){$('kpk').value=r.k.toFixed(3);draw()}});
+function kpUI(){const r=learnK();$('kpn').textContent=r?`По твоим посылкам: ${r.k.toFixed(2).replace('.',',')} (${r.n} ${r.n===1?'посылка':r.n<5?'посылки':'посылок'}). Обновляется сам с каждой посылкой.`:'Коробка ≈ сумма объёмов вещей × коэффициент. Сохрани посылку с размерами вещей и фактическим весом — коэффициент посчитается сам.';if(r&&Math.abs(r.k-v('kpk'))>=0.005){$('kpk').value=r.k.toFixed(3);setTimeout(draw,0)}}
 {const _d2=draw;draw=function(){_d2.apply(this,arguments);kpUI()}}
 kpUI();
 // --- новая посылка ---
