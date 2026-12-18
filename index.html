@@ -414,7 +414,7 @@ body{padding:0}
           <h3>Доставка</h3>
           <div class="row2">
             <div class="fld"><label for="tar">Тариф за кг</label><div class="pair tp"><input id="tar" type="number" step="0.5" min="0" value="15.5" inputmode="decimal"><select id="tc" aria-label="Валюта тарифа"><option value="USD">$</option><option value="PLN">зл</option><option value="EUR">€</option><option value="CNY">¥</option><option value="GBP">£</option></select></div></div>
-            <label class="fld"><span>Объёмный вес</span><select id="vm"><option value="none">Не учитывать</option><option value="pct">Запас в %</option><option value="fact">Фактический вес</option><option value="dim">По размерам</option></select></label>
+            <label class="fld"><span>Объёмный вес</span><select id="vm"><option value="none">Не учитывать</option><option value="pct">Запас в %</option><option value="fact">Фактический вес</option><option value="dim">По размерам</option><option value="est">Прогноз по размерам</option></select></label>
           </div>
           <label class="fld full" id="wpr"><span>Запас веса, %</span><input id="wp" type="number" step="5" min="0" value="20" inputmode="decimal"></label>
           <label class="fld full" id="xkr"><span>Фактический вес посылки, кг</span><input id="xk" type="number" step="0.1" min="0" placeholder="напр. 5,2" inputmode="decimal"></label>
@@ -506,6 +506,9 @@ body{padding:0}
       <div class="card">
         <h3>Расчёт</h3>
         <label class="fld full"><span>Комиссия за оплату в Китае, %</span><input id="pf" type="number" step="0.5" min="0" value="3" inputmode="decimal"></label>
+        <label class="fld full"><span>Коэффициент упаковки (для прогноза)</span><input id="kpk" type="number" step="0.01" min="0.05" max="1" value="0.17" inputmode="decimal"></label>
+        <p class="note" id="kpn"></p>
+        <button class="gbtn wide" type="button" id="kpb" hidden>Взять из моих посылок</button>
         <label class="fld full"><span>Делитель объёмного веса</span><input id="dv" type="number" min="1000" step="1000" value="5000" inputmode="numeric"></label>
         <p class="note">Объёмный вес = Д × Ш × В ÷ делитель. Обычно 5000, у некоторых линий доставки 6000 — смотри условия своей.</p>
         <div class="fld full"><span>Строгость оценки</span><div class="seg" role="group" aria-label="Строгость оценки"><button type="button" data-m="basic">Basic</button><button type="button" data-m="hard">Hard</button></div></div>
@@ -562,7 +565,7 @@ body{padding:0}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
 const $=id=>document.getElementById(id);
-const F=['cur','sc','mode','cny','pf','g','tar','vm','wp','xk','ap','plat','fee','sell','rc','ru','rE','rG','dl','dw','dh','dv','tc'];
+const F=['cur','sc','mode','cny','pf','g','tar','vm','wp','xk','ap','plat','fee','sell','rc','ru','rE','rG','dl','dw','dh','dv','tc','kpk'];
 const v=k=>parseFloat($(k).value)||0;
 const CUR={PLN:['зл',()=>1],EUR:['€',()=>v('rE')],USD:['$',()=>v('ru')],GBP:['£',()=>v('rG')]};
 const K=()=>CUR[$('cur').value][1]()||1,SYM=()=>CUR[$('cur').value][0],RT=c=>CUR[c][1]()||1;
@@ -603,7 +606,11 @@ const DC=()=>[v('dl'),v('dw'),v('dh')];
 const VOL=d=>d&&d[0]>0&&d[1]>0&&d[2]>0?d[0]*d[1]*d[2]/DV():0;
 const OV1=(g,d)=>Math.max(0,VOL(d)-g/1000);
 const OVT=()=>items.reduce((a,it)=>a+OV1(it.g,it.d)*(it.q||1),0);
-const FD=()=>VM()==='fact'&&v('xk')>0&&TG()>0?v('xk')-TG()/1000:null;
+const KP=()=>v('kpk')||0.17;
+const ESTB=()=>{let vd=0,gn=0;items.forEach(it=>{const q=it.q||1,vo=VOL(it.d);if(vo)vd+=vo*q;else gn+=it.g/1000*q});return{vd,gn,box:KP()*vd+gn}};
+const ESTK=()=>{const b=ESTB();return Math.max(TG()/1000,b.box)};
+const FD=()=>VM()==='fact'&&v('xk')>0&&TG()>0?v('xk')-TG()/1000:VM()==='est'&&TG()>0?Math.max(0,ESTK()-TG()/1000):null;
+function learnK(){let num=0,den=0,n=0;parcels.forEach(p=>{if(p.vm!=='fact'||!(+p.xk>0))return;let vd=0,gn=0,tg=0;(p.i||[]).forEach(it=>{const q=it.q||1,vo=VOL(it.d);tg+=it.g/1000*q;if(vo)vd+=vo*q;else gn+=it.g/1000*q});if(vd>0&&+p.xk>tg){num+=+p.xk-gn;den+=vd;n++}});return n?{k:num/den,n}:null}
 const VW=(g,d)=>VOL(d)||g/1000;
 const VWT=()=>items.reduce((a,it)=>a+VW(it.g,it.d)*(it.q||1),0);
 const HASD=()=>items.some(it=>VOL(it.d));
@@ -633,7 +640,7 @@ function draw(){
   setLV();
   const c=cost(v('cny'),v('g'),DC()),r=res(c.tot,SELL()),L=lvl(r.roi);
   $('c1').textContent=zl(c.it);$('c1s').textContent=`${v('cny')} ¥ × ${v('rc')} + ${v('pf')}% оплата`;
-  const ex0=c.kg-v('g')/1000,tag=(ex0>0.005?` (+${kgf(ex0)} ${VM()==='dim'?'по объёму':VM()==='fact'?(OV1(v('g'),DC())?'по размеру':'по факту'):'запас'})`:'')+(AP()?' · тариф по Actual Paid':'');
+  const ex0=c.kg-v('g')/1000,tag=(ex0>0.005?` (+${kgf(ex0)} ${VM()==='dim'?'по объёму':VM()==='fact'?(OV1(v('g'),DC())?'по размеру':'по факту'):VM()==='est'?'по прогнозу':'запас'})`:'')+(AP()?' · тариф по Actual Paid':'');
   $('c2').textContent=zl(c.sh);$('c2s').textContent=AP()?`${kgf(c.kg)} × $${TAR().toFixed(2)}${tag} = $${c.usd.toFixed(2)}`:`${kgf(c.kg)} × ${TF(v('tar'))}${tag} = ${TF(c.kg*v('tar'))}`;
   $('c3').textContent=zl(c.tot);
   $('kn').textContent=$('nm').value.trim()?'Прибыль: '+$('nm').value.trim():'Прибыль с вещи';
@@ -663,9 +670,9 @@ function draw(){
     return `<tr${SEL===i?' class="sel"':''}><td class="cn"><button type="button" class="nb" data-sel="${i}" aria-label="Открыть вещь ${i+1} в панели">${i+1}</button></td><td class="cnm"><input class="nmi" type="text" autocomplete="off" value="${esc(it.n)}" data-f="n" data-i="${i}" aria-label="Название"><button type="button" class="opn" data-sel="${i}" aria-label="Открыть в панели">↗</button></td><td class="cq"><input class="q" type="number" min="1" step="1" value="${q}" data-f="q" data-i="${i}" aria-label="Количество"></td><td class="cc"><input class="q w" type="number" min="0" step="1" value="${it.c}" data-f="c" data-i="${i}" aria-label="Цена, ¥"></td><td class="cg"><input class="q w" type="number" min="0" step="50" value="${it.g}" data-f="g" data-i="${i}" aria-label="Вес, г"></td><td class="cz"><input class="q z" type="text" inputmode="decimal" autocomplete="off" value="${it.d?it.d.join('×'):''}" placeholder="Д×Ш×В" data-f="d" data-i="${i}" aria-label="Размер, см">${(()=>{const e=EXV(it.g,it.d);return e>0.005?`<small class="zo">+${kgf(e*q)} → ${kgf((it.g/1000+e)*q)}<br>+${zl(e*q*TAR()*v('ru'))}</small>`:''})()}</td><td class="cp"><select class="ps" data-f="f" data-i="${i}" aria-label="Площадка">${PLAT.map(o=>`<option value="${o[1]}"${+o[1]===IF(it)?' selected':''}>${o[0]}</option>`).join('')}${PLAT.some(o=>+o[1]===IF(it))?'':`<option value="${IF(it)}" selected>Своя ${IF(it)}%</option>`}</select></td><td class="ct">${zl(cc.tot*q)}</td><td class="cs"><input class="q w" type="number" min="0" step="5" value="${Math.round(it.s/K()*100)/100}" data-f="s" data-i="${i}" aria-label="Продажа за штуку"></td><td class="cpr ${rr.p>=0?'pos':'neg'}">${sg(rr.p*q)}</td><td class="cl"><span class="lv" style="background:${l.c}">${l.n} · ${xs(rr.roi)}</span></td><td class="cx"><button class="x" data-i="${i}" aria-label="Удалить">✕</button></td></tr>`}).join('');
   const S=[['Вещей',T.n+' шт'],['Вложено',zl(T.c)],['Выручка',zl(T.s)],['Прибыль',sg(T.p)],['Иксы',T.c?'×'+((T.s-T.fee)/T.c).toFixed(1).replace('.',','):'—'],['Средняя прибыль с вещи',T.n?sg(T.p/T.n):'—'],['Общий вес',kgf(T.g/1000)]];
   if(AP())S.push(['Actual Paid',`$${v('ap')} ≈ ${zl(v('ap')*v('ru'))}`],['Реальный тариф',`$${TAR().toFixed(2)} за кг`]);
+  if(VM()==='est'&&T.g){const b=ESTB(),e=ESTK(),d=e-T.g/1000,side=Math.round(Math.cbrt(b.box*DV()));S.push(['Сумма объёмов вещей',kgf(b.vd)],[`Коробка (прогноз, ×${KP().toFixed(2).replace('.',',')})`,`${kgf(b.box)} · ≈ ${side}×${side}×${side} см`],['Вес к оплате (прогноз)',kgf(e)],['Перевес (прогноз)',`+${kgf(d)} (+${(d/(T.g/1000)*100).toFixed(0)}%)`],['Доставка посылки (прогноз)',zl(e*TAR()*v('ru'))]);if(!b.vd)S.push(['Подсказка','впиши размеры вещей'])}
   if(VM()==='dim'&&T.g){const ck=TCK(),d=ck-T.g/1000;S.push(['Вес к оплате (с объёмом)',kgf(ck)],['Перевес по объёму',`${d>0?'+':''}${kgf(d)}${T.g?` (${d>0?'+':''}${(d/(T.g/1000)*100).toFixed(0)}%)`:''}`]);if(d>0)S.push(['Доплата за объём',zl(d*TAR()*v('ru'))])}
   else if(VM()==='fact'&&v('xk')>0&&T.g){const d=v('xk')-T.g/1000,pc=d/(T.g/1000)*100;S.push(['Фактический вес',kgf(v('xk'))],['Разница',`${d>=0?'+':''}${kgf(d)} (${pc>=0?'+':''}${pc.toFixed(0)}%)`],[d>=0?'Доплата за доставку':'Экономия на доставке',zl(Math.abs(d)*TAR()*v('ru'))]);if(HASD()&&d>0)S.push(['Перевес делится','по размерам вещей'])}
-  if(VM()!=='dim'&&VM()!=='fact'&&OVT()>0)S.push(['Перевес по размерам вещей',`+${kgf(OVT())} ≈ ${zl(OVT()*TAR()*v('ru'))}`]);
   $('sum').innerHTML=items.length?S.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join(''):'';
   window._T=T;
   const on=SEL!=null&&items[SEL];$('edb').hidden=!on;if(on)$('edb').textContent=`Редактируешь вещь №${SEL+1}: изменения сразу сохраняются в списке.`;
@@ -735,6 +742,11 @@ $('xim').onclick=async()=>{let o;try{const r=$('xi').value.trim().replace(/^FLEK
   try{if(o.rpc6)localStorage.setItem('rpc6',o.rpc6);localStorage.setItem('rpc_parcels',mg('rpc_parcels'));localStorage.setItem('rpc_trash',mg('rpc_trash'))}catch(e){return m('Не удалось сохранить в браузере')}
   m('Перенесено: посылок +'+np+'. Обновляю…');if(window.cloudPushNow)await window.cloudPushNow();setTimeout(()=>location.reload(),600)};
 })();
+// --- коэффициент упаковки ---
+function kpUI(){const r=learnK();$('kpn').textContent=r?`По твоим посылкам: ${r.k.toFixed(2).replace('.',',')} (${r.n} ${r.n===1?'посылка':r.n<5?'посылки':'посылок'}). Чем больше посылок с размерами вещей и фактическим весом — тем точнее.`:'Коробка ≈ сумма объёмов вещей × коэффициент. Сохрани посылку с размерами вещей и фактическим весом — коэффициент посчитается сам.';$('kpb').hidden=!r||Math.abs(r.k-v('kpk'))<0.005}
+$('kpb').addEventListener('click',()=>{const r=learnK();if(r){$('kpk').value=r.k.toFixed(3);draw()}});
+{const _d2=draw;draw=function(){_d2.apply(this,arguments);kpUI()}}
+kpUI();
 // --- новая посылка ---
 function newP(){if(items.length&&!parcels.some(p=>p.id===CURP)){$('savef').requestSubmit()}
   const was=(parcels.find(p=>p.id===CURP)||{}).name;CURP=null;items=[];SEL=null;blank();$('ap').value='';$('xk').value='';draw();go('calc');
